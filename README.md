@@ -189,6 +189,10 @@ It plays each pair of strategies once with many repetitions, then scores any num
 of sampled fields from that pairwise table. By default it uses only the strategies
 verified against Axelrod-Python (see [docs/strategy-validation.md](docs/strategy-validation.md)).
 Runs are fully determined by `--seed`, and the JSON output records the configuration.
+Under noise, a strategy that remembers its own previous move can remember the move it
+intended or the move actually played. `--own-move-memory executed` (the default here)
+matches Axelrod-Python. The web app uses the intended-move model. See the noise section
+of the validation document.
 
 SoftMajority cooperates on tied histories, including the opening move;
 HardMajority defects on ties. Strategy profile pages show whether a policy is

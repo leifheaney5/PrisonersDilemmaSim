@@ -8,6 +8,8 @@ import numpy as np
 
 from pages.game_logic import simulate_tournament
 from research.rank_stability import (
+    NOISE_VALIDATED_STRATEGIES,
+    VALIDATED_STOCHASTIC_STRATEGIES,
     VALIDATED_STRATEGIES,
     StabilityConfig,
     analyze,
@@ -85,6 +87,17 @@ class HelperTests(unittest.TestCase):
     def test_validated_pool_has_no_duplicates(self):
         self.assertEqual(len(VALIDATED_STRATEGIES), len(set(VALIDATED_STRATEGIES)))
 
+    def test_default_pool_is_validated_without_and_with_noise(self):
+        self.assertNotIn("BadAlternator", NOISE_VALIDATED_STRATEGIES)
+        self.assertEqual(set(NOISE_VALIDATED_STRATEGIES) | {"BadAlternator"}, set(VALIDATED_STRATEGIES))
+        self.assertEqual(StabilityConfig().pool, NOISE_VALIDATED_STRATEGIES)
+
+    def test_stochastic_pool_constants_are_real_strategies(self):
+        from pages.game_logic import list_strategy_names
+
+        for name in VALIDATED_STOCHASTIC_STRATEGIES:
+            self.assertIn(name, list_strategy_names())
+
 
 class ValidationTests(unittest.TestCase):
     def test_rejects_bad_configs(self):
@@ -93,12 +106,25 @@ class ValidationTests(unittest.TestCase):
             {"field_size": 7},
             {"field_count": 10_000},
             {"execution_error_rate": 1.5},
+            {"own_move_memory": "aware"},
             {"repetitions": 0},
             {"pool": ("TitForTat", "BadCop", "MrNiceGuy")},
         ):
             with self.subTest(overrides=overrides):
                 with self.assertRaises(ValueError):
                     small_config(**overrides).validate()
+
+
+class OwnMoveMemoryTests(unittest.TestCase):
+    def test_default_follows_axelrod_and_is_recorded(self):
+        study = run_study(small_config(execution_error_rate=0.05))
+        self.assertEqual(study["config"]["own_move_memory"], "executed")
+
+    def test_memory_model_changes_noisy_results_for_a_tracking_pool(self):
+        pool = ("TitForTat", "BadCop", "MrNiceGuy", "WinStayLoseShift", "Appeaser", "TwoTitsForTat")
+        executed = payoff_tensor(small_config(pool=pool, execution_error_rate=0.2, own_move_memory="executed"))
+        intended = payoff_tensor(small_config(pool=pool, execution_error_rate=0.2, own_move_memory="intended"))
+        self.assertFalse(np.allclose(np.nan_to_num(executed), np.nan_to_num(intended)))
 
 
 class ReproducibilityTests(unittest.TestCase):

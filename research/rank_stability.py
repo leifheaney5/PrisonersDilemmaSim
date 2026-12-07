@@ -59,18 +59,37 @@ VALIDATED_STRATEGIES: tuple[str, ...] = (
     "BadAlternator",
 )
 
+# BadAlternator follows the clock, while Axelrod-Python's Alternator flips its own
+# last executed move. They agree without noise and differ under it
+# (docs/strategy-validation.md), so it is left out of the default pool.
+NOISE_VALIDATED_STRATEGIES: tuple[str, ...] = tuple(s for s in VALIDATED_STRATEGIES if s != "BadAlternator")
+
+# Stochastic strategies verified in distribution against Axelrod-Python, without and
+# with noise. Add them to the pool with --pool for studies with sampling noise.
+VALIDATED_STOCHASTIC_STRATEGIES: tuple[str, ...] = (
+    "ImSoRandom",
+    "GenerousTitForTat",
+    "Joss",
+    "MemoryOnePlayer",
+    "ReactivePlayer",
+    "ZDExtort2",
+    "ZDGTFT2",
+    "ZDEqualizer",
+)
+
 TIE_TOLERANCE = 1e-9
 
 
 @dataclass(frozen=True)
 class StabilityConfig:
-    pool: tuple[str, ...] = VALIDATED_STRATEGIES
+    pool: tuple[str, ...] = NOISE_VALIDATED_STRATEGIES
     field_size: int = 8
     field_count: int = 200
     field_pairs: int = 500
     rounds_per_match: int = 100
     repetitions: int = 20
     execution_error_rate: float = 0.0
+    own_move_memory: str = "executed"
     bootstrap_resamples: int = 200
     seed: int = 0
 
@@ -88,6 +107,8 @@ class StabilityConfig:
             raise ValueError("bootstrap_resamples must be positive")
         if not 0.0 <= self.execution_error_rate <= 1.0:
             raise ValueError("execution_error_rate must be between 0 and 1")
+        if self.own_move_memory not in ("intended", "executed"):
+            raise ValueError("own_move_memory must be 'intended' or 'executed'")
 
 
 def payoff_tensor(config: StabilityConfig) -> np.ndarray:
@@ -105,6 +126,7 @@ def payoff_tensor(config: StabilityConfig) -> np.ndarray:
         horizon_known=False,
         include_self_play=False,
         execution_error_rate=config.execution_error_rate,
+        own_move_memory=config.own_move_memory,
     )
     index = {name: i for i, name in enumerate(config.pool)}
     grouped = df.groupby(["repetition", "strategy_1", "strategy_2"], as_index=False).agg(
@@ -317,7 +339,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--reps", type=int, default=20)
     parser.add_argument("--bootstrap", type=int, default=200)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--pool", default=",".join(VALIDATED_STRATEGIES), help="comma-separated strategy names")
+    parser.add_argument("--pool", default=",".join(NOISE_VALIDATED_STRATEGIES), help="comma-separated strategy names")
+    parser.add_argument(
+        "--own-move-memory",
+        choices=("executed", "intended"),
+        default="executed",
+        help="what a strategy that remembers its own move recalls under noise (default matches Axelrod-Python)",
+    )
     parser.add_argument("--out", help="write full JSON results to this path")
     args = parser.parse_args(argv)
 
@@ -331,6 +359,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             rounds_per_match=args.rounds,
             repetitions=args.reps,
             execution_error_rate=noise,
+            own_move_memory=args.own_move_memory,
             bootstrap_resamples=args.bootstrap,
             seed=args.seed,
         )

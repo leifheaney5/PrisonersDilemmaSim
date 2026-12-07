@@ -5,12 +5,17 @@ This records how the built-in strategies were checked against Axelrod-Python
 
 ## Method
 
-Each strategy plays 120 rounds against nine fixed opponent sequences (always
-cooperate, always defect, alternating, and six seeded random sequences) with no
-noise. Its moves are compared with the reference strategy's moves, round by round.
-Fixed sequences make the comparison exact for deterministic strategies.
+Each deterministic strategy plays against every possible opponent sequence of
+length 10 (all 1,024 of them) with no noise, and its moves are compared with the
+reference strategy's moves round by round. Checking every sequence matters: an
+earlier version of this check used nine sampled sequences and missed a Prober
+difference that depends on the opponent's first three moves. The same exhaustive
+check, on length 8, confirms that the class and dispatcher implementations of every
+deterministic strategy agree.
 
 ## Result: identical to Axelrod-Python (13)
+
+All 13 give the same moves as the reference on all 1,024 sequences.
 
 | This project | Axelrod-Python |
 |---|---|
@@ -27,6 +32,21 @@ Fixed sequences make the comparison exact for deterministic strategies.
 | Prober | Prober |
 | Appeaser | Appeaser |
 | BadAlternator | Alternator |
+
+Two qualifications. Prober matches only after a correction (below). BadAlternator
+matches without noise but not under noise (see the noise section).
+
+### Correction: Prober
+
+Prober decided between exploiting and playing Tit for Tat by looking for opponent
+defections in its first three rounds, including round 1. Round 1 cannot be
+retaliation, because the opponent plays it at the same time as Prober's first probe.
+Axelrod-Python looks at rounds 2 and 3 only. The two disagreed on the 128 of 1,024
+sequences where the opponent opens with a defection and then cooperates twice, and
+Prober exploited a cooperator that had merely started with a defection. This was a
+bug, not a variant, and was fixed in both implementations. Results from earlier
+versions of this project involving Prober against opponents that open with defection
+may differ.
 
 ## Result: deliberate variants (4)
 
@@ -99,6 +119,64 @@ unit tests use fewer trials and a stricter threshold so they cannot fail by chan
 they catch gross differences such as the 45 point ZDGen2 gap, not the 5 point
 FlippingPavlov gap. The full run above is what supports the claims in this file.
 
+## Noise
+
+Execution noise flips the move a player actually plays. Axelrod-Python records the
+flipped move in both players' histories, so a strategy remembers what it did. Here a
+strategy receives only the opponent's executed history, so a strategy that remembers
+its own previous move remembers what it **intended**.
+
+The two models give different results for strategies that condition on their own last
+move. Example: Win-Stay, Lose-Shift opens with cooperation and the move is flipped to
+defection against a cooperator. Axelrod-Python's version sees its own defection score
+5 points, counts it as a win and stays on defection. This project's version remembers
+that it intended to cooperate, sees mutual cooperation, and stays on cooperation.
+
+`simulate_tournament` takes `own_move_memory`:
+
+- `"intended"` (the default, unchanged behavior and what the web app uses).
+- `"executed"` gives strategies the move actually played, as Axelrod-Python does.
+  It is supported by WinStayLoseShift, Appeaser, FlippingPavlov and MemoryOnePlayer
+  and its subclasses (ReactivePlayer, ZDExtort2, ZDGTFT2, ZDEqualizer). It raises an
+  error for AdaptiveBestResponse, HedgeMetaStrategy, Illuminati, KeepingPeace and
+  ParkBus, which remember their own move but cannot use it yet.
+
+The research tools default to `"executed"` so results can be compared with the
+literature. The web app does not use this option.
+
+### Method
+
+Two noisy players play 3,000 independent matches of 30 rounds in each engine. For
+each of 21 strategies with an Axelrod-Python counterpart, three or four reference
+opponents were used (TitForTat, TitForTwoTats, BadCop, MrNiceGuy), and per-round
+cooperation and total cooperation were compared as in the stochastic tests. Run it
+with `python -m research.noise_validation --noise 0.05,0.1 --trials 3000 --rounds 30`.
+
+### Results, noise 5% and 10%
+
+| Model | Strategies that differ from Axelrod-Python | Largest gap |
+|---|---|---|
+| `executed` | BadAlternator only | 43 points |
+| `intended` | WinStayLoseShift, Appeaser, ZDExtort2, BadAlternator | 11 points (WinStayLoseShift and Appeaser, 5% noise) |
+
+- All other strategies match in both models, including TitForTat, the majority
+  strategies, Prober and the stochastic strategies.
+- MemoryOnePlayer, ReactivePlayer, ZDGTFT2 and ZDEqualizer also remember their own
+  move but show no difference in the `intended` model at this power. ReactivePlayer
+  and ZDGTFT2 ignore their own move by construction. The other two depend on it only
+  weakly, so a real but small difference could be below what 3,000 trials detect.
+- **BadAlternator differs in both models.** It alternates by the clock. Axelrod-Python's
+  `Alternator` flips its own last executed move, so a noise flip shifts its phase.
+  Without noise they are identical. BadAlternator is therefore excluded from the
+  research tools' default pool, and it is not a stand-in for `Alternator` in noisy
+  studies.
+
+### Limits
+
+Only a small set of reference opponents was used. A strategy that matches against
+them could still differ against opponents that exercise other behavior. Only
+execution noise is covered, not noise in what a strategy observes about the opponent.
+
 ## Not yet validated
 
 - The 14 stochastic strategies defined by this project that have no Axelrod-Python
@@ -106,7 +184,7 @@ FlippingPavlov gap. The full run above is what supports the claims in this file.
   nothing about whether they implement what their catalog entries describe.
 - Deterministic strategies defined by this project with no equivalent (21).
   Their implementations are checked for class and dispatcher consistency only.
-- Noise and evolutionary dynamics. Only noise-free play is compared with the library.
+- Evolutionary dynamics (replicator and Moran). Noise is covered above for matches only.
 
 ## Implementation consistency
 

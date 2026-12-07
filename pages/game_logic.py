@@ -58,12 +58,28 @@ def payoff(move_1: Move, move_2: Move) -> tuple[int, int]:
 
 
 class Strategy:
+    # True if the strategy remembers its own previous move. Under execution noise
+    # such a strategy can remember the move it intended or the move actually played.
+    TRACKS_OWN_MOVE = False
+    # True if observe_executed() replaces that memory with the executed move.
+    OBSERVES_EXECUTED = False
+
     def __init__(self, name: str, rng: Optional[random.Random] = None):
         self.name = name
         self.rng = rng if rng is not None else random.Random()
 
     def set_rng(self, rng: random.Random) -> None:
         self.rng = rng
+
+    def observe_executed(self, move: Move) -> None:
+        """Receive the move actually played after execution noise.
+
+        Only strategies with OBSERVES_EXECUTED use it, and only when the batch
+        simulator runs with own_move_memory="executed".
+        """
+
+        if self.OBSERVES_EXECUTED:
+            self.last_move = move  # type: ignore[attr-defined]
 
     def play(self, opponent_history: list[Move]) -> Move:
         raise NotImplementedError
@@ -208,6 +224,9 @@ class WinStayLoseShift(Strategy):
     Repeats the previous move if the previous outcome was "good" (R=3 or T=5),
     otherwise switches (P=1 or S=0). Starts with cooperate.
     """
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -380,6 +399,9 @@ class FlippingPavlov(Strategy):
 
     The flip also applies to the opening move, unlike Axelrod-Python's StochasticWSLS.
     """
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(self, name: str, flip_probability: float = 0.05):
         super().__init__(name)
@@ -402,6 +424,9 @@ class FlippingPavlov(Strategy):
 
 class Appeaser(Strategy):
     """Repeats its action after cooperation and switches after defection."""
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -435,6 +460,9 @@ class Forgiver(Strategy):
 
 class MemoryOnePlayer(Strategy):
     """Configurable stochastic policy conditioned on the previous round outcome."""
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(
         self,
@@ -510,6 +538,8 @@ class HandshakeCDCC(Strategy):
 
 class AdaptiveBestResponse(Strategy):
     """Learns conditional cooperation rates and chooses the higher expected payoff."""
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -533,6 +563,8 @@ class AdaptiveBestResponse(Strategy):
 
 class HedgeMetaStrategy(Strategy):
     """Combines four simple experts using deterministic multiplicative weights."""
+    TRACKS_OWN_MOVE = True
+
 
     experts = ("nice", "defect", "tft", "pavlov")
 
@@ -616,8 +648,8 @@ class Prober(Strategy):
     """
     Prober / Tester.
 
-    Probes early with a fixed sequence, then:
-    - if the opponent retaliates at least once, switch to TFT
+    Probes early with a fixed sequence (D, C, C), then:
+    - if the opponent defected in round 2 or 3 (retaliation), switch to TFT
     - otherwise exploit by always defecting
     """
 
@@ -634,7 +666,9 @@ class Prober(Strategy):
             return "cooperate"
 
         if self.mode is None:
-            self.mode = "tft" if ("defect" in opponent_history) else "exploit"
+            # Retaliation can only show in rounds 2 and 3. The opponent's round 1
+            # move is made at the same time as our first probe, so it is not a reply.
+            self.mode = "tft" if ("defect" in opponent_history[1:3]) else "exploit"
 
         if self.mode == "tft":
             return "cooperate" if not opponent_history else opponent_history[-1]
@@ -1059,6 +1093,8 @@ class KeepingPeace(Strategy):
     Note: without knowing the opponent's next move, "perfect tying" isn't possible;
     this is a simple, stable approximation.
     """
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -1169,6 +1205,8 @@ class ParkBus(Strategy):
     """
     "Park the bus": defects until it gets ahead on cumulative points, then cooperates forever.
     """
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -1199,6 +1237,8 @@ class Illuminati(Strategy):
 
     Goal: be robust vs defectors, stable vs reciprocators, and opportunistic vs naive cooperators.
     """
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -1328,9 +1368,16 @@ def simulate_tournament(
     horizon_known: bool = True,
     include_self_play: bool = False,
     execution_error_rate: float = 0.0,
+    own_move_memory: str = "intended",
 ) -> pd.DataFrame:
     """
     Round-level tournament simulation.
+
+    own_move_memory controls what a strategy that remembers its own previous move
+    remembers when execution noise flips a move. "intended" (the default) keeps the
+    move it chose. "executed" gives it the move actually played, which is how
+    Axelrod-Python handles noise. "executed" raises an error for the few
+    strategies that remember their own move but do not support it.
 
     One row per round played with:
     - repetition, round
@@ -1347,6 +1394,9 @@ def simulate_tournament(
     if not math.isfinite(execution_error_rate) or not 0.0 <= execution_error_rate <= 1.0:
         raise ValueError("execution_error_rate must be between 0 and 1")
 
+    if own_move_memory not in ("intended", "executed"):
+        raise ValueError("own_move_memory must be 'intended' or 'executed'")
+
     rng = random.Random(seed)
 
     factories = make_strategy_factories()
@@ -1361,6 +1411,14 @@ def simulate_tournament(
         if unknown:
             raise ValueError(f"Unknown strategy name(s): {', '.join(repr(name) for name in unknown)}")
         factories = [factory_by_name[name] for name in requested]
+    if own_move_memory == "executed":
+        unsupported = [
+            f().name for f in factories if f().TRACKS_OWN_MOVE and not f().OBSERVES_EXECUTED
+        ]
+        if unsupported:
+            raise ValueError(
+                "own_move_memory='executed' is not supported for: " + ", ".join(sorted(unsupported))
+            )
     rows: list[dict] = []
 
     def _maybe_set_total_rounds(s: Strategy) -> None:
@@ -1397,6 +1455,9 @@ def simulate_tournament(
                             m2 = "defect" if m2 == "cooperate" else "cooperate"
                     history1.append(m1)
                     history2.append(m2)
+                    if own_move_memory == "executed":
+                        s1.observe_executed(m1)
+                        s2.observe_executed(m2)
 
                     p1, p2 = payoff(m1, m2)
 
@@ -1890,7 +1951,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         if turn in (2, 3):
             return "cooperate", state, rng_state
         if mode not in ("tft", "exploit"):
-            mode = "tft" if ("defect" in opponent_history) else "exploit"
+            mode = "tft" if ("defect" in opponent_history[1:3]) else "exploit"
             state = {**state, "mode": mode}
         if mode == "tft":
             return ("cooperate" if not opponent_history else opponent_history[-1]), state, rng_state
