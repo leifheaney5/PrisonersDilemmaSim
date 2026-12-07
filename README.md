@@ -147,19 +147,25 @@ to project-specific experimental policies:
 
 - **Baselines:** MrNiceGuy (always cooperate), BadCop (always defect), ImSoRandom
 - **Reciprocity:** TitForTat, SuspiciousTitForTat, GenerousTitForTat, Joss, WinStayLoseShift
-- **Retaliation variants:** TitForTwoTats, TwoTitsForTat, HardTitForTat, Gradual, HoldingAGrudge, PastTrauma
+- **Retaliation variants:** TitForTwoTats, TwoTitsForTat, HardTitForTat, ExtendingGradual, HoldingAGrudge, PastTrauma
 - **Majority and threshold policies:** SoftMajority, HardMajority, CalculatedDefector, ForgiveButDontForget
 - **Testing and adaptive heuristics:** Prober, LongTermRelationship, KeepingPeace, ParkBus, Illuminati
 - **Experimental learners:** DebtCollector (repayable trust ledger), PatternHunter (transition prediction),
   EntropyBroker (recent-behavior uncertainty shield), AdaptiveBestResponse, and HedgeMetaStrategy
-- **Finite punishment and recovery:** ForgetfulGrudger, Appeaser, Forgiver, and StochasticPavlov
+- **Finite punishment and recovery:** RearmingGrudger, Appeaser, Forgiver, and StochasticPavlov
 - **Memory-one research policies:** ReactivePlayer, MemoryOnePlayer, ZDExtort2, ZDGenerous2, and ZDEqualizer
-- **Recognition:** Handshake, which uses a legal C-D-C-C opening sequence to identify matching copies
+- **Recognition:** HandshakeCDCC, which uses a legal C-D-C-C opening sequence to identify matching copies
 - **Schedules and novelty policies:** BadAlternator, RitualDefection, TripleThreat, Pattern, RandomPrime,
   Fibonacci, DefectiveFriedman, CooperativeProth, FriendlySquare, and Shootout
 - **Phase and commitment policies:** Pushover, Thief, NeverSwitchUp, LosingMyMind, and DefectiveDeputy
 - **Opponent classification and endgame policies:** BadJudgeOfCharacter, BadDivorce, RandomStranger,
   MarkedMan, and Lottery
+
+Three strategies were renamed because they differ from published strategies with
+the same names: `Gradual` is now `ExtendingGradual`, `ForgetfulGrudger` is now
+`RearmingGrudger`, and `Handshake` is now `HandshakeCDCC`. The old names still
+work. See [docs/strategy-validation.md](docs/strategy-validation.md) for how
+strategies were checked against Axelrod-Python.
 
 The similarly named retaliation strategies intentionally differ:
 
@@ -168,7 +174,7 @@ The similarly named retaliation strategies intentionally differ:
 | **TitForTwoTats** | Defect only after two consecutive opponent defections |
 | **TwoTitsForTat** | Defect when the opponent defected in either of the previous two rounds |
 | **HardTitForTat** | Defect when the opponent defected in any of the previous three rounds |
-| **Gradual** | Add increasingly long punishments after successive defections, then cooperate twice to calm the interaction |
+| **ExtendingGradual** | Add increasingly long punishments after successive defections, then cooperate twice to calm the interaction |
 
 SoftMajority cooperates on tied histories, including the opening move;
 HardMajority defects on ties. Strategy profile pages show whether a policy is

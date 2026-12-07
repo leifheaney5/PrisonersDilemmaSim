@@ -8,10 +8,10 @@ from pages.game_logic import (
     Appeaser,
     DebtCollector,
     EntropyBroker,
-    ForgetfulGrudger,
+    RearmingGrudger,
     Forgiver,
-    Gradual,
-    Handshake,
+    ExtendingGradual,
+    HandshakeCDCC,
     HardMajority,
     HardTitForTat,
     PatternHunter,
@@ -38,7 +38,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue(
             {
-                "ForgetfulGrudger",
+                "RearmingGrudger",
                 "StochasticPavlov",
                 "Appeaser",
                 "Forgiver",
@@ -47,7 +47,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
                 "ZDExtort2",
                 "ZDGenerous2",
                 "ZDEqualizer",
-                "Handshake",
+                "HandshakeCDCC",
                 "AdaptiveBestResponse",
                 "HedgeMetaStrategy",
             }
@@ -56,7 +56,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
 
     def test_all_twelve_new_strategies_can_play_a_human_match(self):
         for opponent in (
-            "ForgetfulGrudger",
+            "RearmingGrudger",
             "StochasticPavlov",
             "Appeaser",
             "Forgiver",
@@ -65,7 +65,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
             "ZDExtort2",
             "ZDGenerous2",
             "ZDEqualizer",
-            "Handshake",
+            "HandshakeCDCC",
             "AdaptiveBestResponse",
             "HedgeMetaStrategy",
         ):
@@ -75,7 +75,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
                 self.assertIn(state["opponent_history"][-1], {"cooperate", "defect"})
 
     def test_forgetful_grudger_returns_to_cooperation(self):
-        strategy = ForgetfulGrudger("ForgetfulGrudger", punishment_length=3)
+        strategy = RearmingGrudger("RearmingGrudger", punishment_length=3)
         histories = [[], ["defect"], ["defect", "cooperate"], ["defect", "cooperate", "cooperate"], ["defect", "cooperate", "cooperate", "cooperate"]]
         self.assertEqual(
             [strategy.play(history) for history in histories],
@@ -98,14 +98,14 @@ class NewStrategyBehaviorTests(unittest.TestCase):
         )
 
     def test_handshake_recognizes_matching_opening(self):
-        matching = Handshake("Handshake")
+        matching = HandshakeCDCC("HandshakeCDCC")
         history = []
         moves = []
         for opponent_move in ["cooperate", "defect", "cooperate", "cooperate", "cooperate"]:
             moves.append(matching.play(history))
             history.append(opponent_move)
         self.assertEqual(moves, ["cooperate", "defect", "cooperate", "cooperate", "cooperate"])
-        self.assertEqual(Handshake("Handshake").play(["cooperate", "cooperate", "cooperate", "cooperate"]), "defect")
+        self.assertEqual(HandshakeCDCC("HandshakeCDCC").play(["cooperate", "cooperate", "cooperate", "cooperate"]), "defect")
 
     def test_adaptive_best_response_updates_conditional_counts(self):
         strategy = AdaptiveBestResponse("AdaptiveBestResponse")
@@ -194,7 +194,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
         self.assertEqual(hard.play(defective_majority), "defect")
 
     def test_gradual_increases_punishment_then_calms(self):
-        strategy = Gradual("Gradual")
+        strategy = ExtendingGradual("ExtendingGradual")
         opponent_moves = [
             "defect",
             "cooperate",
@@ -227,7 +227,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
         )
 
     def test_gradual_extends_outstanding_punishment(self):
-        strategy = Gradual("Gradual")
+        strategy = ExtendingGradual("ExtendingGradual")
         history = []
         actual = []
         for opponent_move in ["defect", "defect", "cooperate", "cooperate", "cooperate", "cooperate"]:
@@ -244,7 +244,7 @@ class NewStrategyBehaviorTests(unittest.TestCase):
 
     def test_new_strategies_are_registered(self):
         names = set(list_strategy_names())
-        expected = {"Gradual", "SoftMajority", "HardMajority", "HardTitForTat", "TwoTitsForTat"}
+        expected = {"ExtendingGradual", "SoftMajority", "HardMajority", "HardTitForTat", "TwoTitsForTat"}
         self.assertTrue(expected <= names)
 
 
@@ -285,7 +285,7 @@ class IncrementalParityTests(unittest.TestCase):
             "cooperate",
         ]
         for strategy in (
-            Gradual("Gradual"),
+            ExtendingGradual("ExtendingGradual"),
             SoftMajority("SoftMajority"),
             HardMajority("HardMajority"),
             HardTitForTat("HardTitForTat"),
@@ -372,7 +372,7 @@ class CatalogIntegrationTests(unittest.TestCase):
         self.assertTrue(set(result["move_2"]) <= {"cooperate", "defect"})
 
     def test_incremental_tournament_completes_with_new_strategies(self):
-        names = ["Gradual", "SoftMajority", "HardMajority", "HardTitForTat", "TwoTitsForTat"]
+        names = ["ExtendingGradual", "SoftMajority", "HardMajority", "HardTitForTat", "TwoTitsForTat"]
         state = init_tournament_state(
             strategy_names=names,
             rounds_per_match=8,
@@ -388,7 +388,7 @@ class CatalogIntegrationTests(unittest.TestCase):
         self.assertEqual(set(state["totals"]), set(names))
 
     def test_human_matches_support_every_new_strategy(self):
-        names = ["Gradual", "SoftMajority", "HardMajority", "HardTitForTat", "TwoTitsForTat"]
+        names = ["ExtendingGradual", "SoftMajority", "HardMajority", "HardTitForTat", "TwoTitsForTat"]
         human_moves = ["cooperate", "defect", "cooperate", "defect", "cooperate"]
         for name in names:
             with self.subTest(strategy=name):

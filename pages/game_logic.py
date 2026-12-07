@@ -272,7 +272,7 @@ class HardMajority(Strategy):
         return "cooperate" if cooperations > defections else "defect"
 
 
-class Gradual(Strategy):
+class ExtendingGradual(Strategy):
     """
     Punishes each new defection increasingly, then makes two calming cooperations.
 
@@ -356,7 +356,7 @@ class EntropyBroker(Strategy):
         return "cooperate" if window.count("cooperate") >= window.count("defect") else "defect"
 
 
-class ForgetfulGrudger(Strategy):
+class RearmingGrudger(Strategy):
     """Punishes a defection for ten decisions, then returns to cooperation."""
 
     def __init__(self, name: str, punishment_length: int = 10):
@@ -491,7 +491,7 @@ class ZDEqualizer(MemoryOnePlayer):
         super().__init__(name, (0.75, 0.25, 0.50, 0.25), 1.0)
 
 
-class Handshake(Strategy):
+class HandshakeCDCC(Strategy):
     """Recognizes a C-D-C-C opening and otherwise switches to defection."""
 
     pattern: tuple[Move, ...] = ("cooperate", "defect", "cooperate", "cooperate")
@@ -1258,11 +1258,11 @@ def make_strategy_factories() -> list[Callable[[], Strategy]]:
         lambda: HardTitForTat("HardTitForTat"),
         lambda: SoftMajority("SoftMajority"),
         lambda: HardMajority("HardMajority"),
-        lambda: Gradual("Gradual"),
+        lambda: ExtendingGradual("ExtendingGradual"),
         lambda: DebtCollector("DebtCollector"),
         lambda: PatternHunter("PatternHunter"),
         lambda: EntropyBroker("EntropyBroker"),
-        lambda: ForgetfulGrudger("ForgetfulGrudger"),
+        lambda: RearmingGrudger("RearmingGrudger"),
         lambda: StochasticPavlov("StochasticPavlov"),
         lambda: Appeaser("Appeaser"),
         lambda: Forgiver("Forgiver"),
@@ -1271,7 +1271,7 @@ def make_strategy_factories() -> list[Callable[[], Strategy]]:
         lambda: ZDExtort2("ZDExtort2"),
         lambda: ZDGenerous2("ZDGenerous2"),
         lambda: ZDEqualizer("ZDEqualizer"),
-        lambda: Handshake("Handshake"),
+        lambda: HandshakeCDCC("HandshakeCDCC"),
         lambda: AdaptiveBestResponse("AdaptiveBestResponse"),
         lambda: HedgeMetaStrategy("HedgeMetaStrategy"),
         lambda: SuspiciousTitForTat("SuspiciousTitForTat"),
@@ -1492,11 +1492,11 @@ def _init_strategy_state(name: str, custom_config: Optional[dict] = None) -> dic
         return {"last_move": "cooperate"}
     if name == "Prober":
         return {"turn": 0, "mode": None}
-    if name == "Gradual":
+    if name == "ExtendingGradual":
         return {"seen": 0, "opp_defections": 0, "retaliate_left": 0, "calm_left": 0}
     if name == "DebtCollector":
         return {"seen": 0, "debt": 0}
-    if name == "ForgetfulGrudger":
+    if name == "RearmingGrudger":
         return {"seen": 0, "punish_left": 0}
     if name in {"StochasticPavlov", "Appeaser"}:
         return {"last_move": "cooperate"}
@@ -1674,7 +1674,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         defections = opponent_history.count("defect")
         move = "cooperate" if cooperations > defections else "defect"
         return move, state, rng_state
-    if name == "Gradual":
+    if name == "ExtendingGradual":
         seen = int(state.get("seen", 0))
         opp_defections = int(state.get("opp_defections", 0))
         retaliate_left = int(state.get("retaliate_left", 0))
@@ -1730,7 +1730,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
             switches = sum(left != right for left, right in zip(window, window[1:]))
             move = "defect" if switches >= len(window) - 2 else ("cooperate" if window.count("cooperate") >= window.count("defect") else "defect")
         return move, state, rng_state
-    if name == "ForgetfulGrudger":
+    if name == "RearmingGrudger":
         seen = int(state.get("seen", 0))
         punish_left = int(state.get("punish_left", 0))
         if "defect" in opponent_history[seen:]:
@@ -1801,7 +1801,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         sample, rng_state = _lcg_float01(rng_state)
         move = "cooperate" if sample < probability else "defect"
         return move, {**state, "last_move": move}, rng_state
-    if name == "Handshake":
+    if name == "HandshakeCDCC":
         pattern: tuple[Move, ...] = ("cooperate", "defect", "cooperate", "cooperate")
         turn = len(opponent_history)
         if turn < len(pattern):
