@@ -12,6 +12,8 @@ STRATEGY_ALIASES: dict[str, str] = {
     "Gradual": "ExtendingGradual",
     "ForgetfulGrudger": "RearmingGrudger",
     "Handshake": "HandshakeCDCC",
+    "StochasticPavlov": "FlippingPavlov",
+    "ZDGenerous2": "ZDGTFT2",
     "ThePushover": "Pushover",
     "TheThief": "Thief",
     "ParrotPicker": "Parrot",
@@ -273,9 +275,9 @@ STRATEGY_PROFILES: dict[str, dict[str, str]] = {
         "origin": "Project variant of the forgetful grudger. Every new opponent defection restarts the ten-decision punishment, including during punishment. Axelrod-Python's ForgetfulGrudger does not restart.",
         "notes": "Unlike Grim Trigger, an old defection eventually leaves its active memory.",
     },
-    "StochasticPavlov": {
+    "FlippingPavlov": {
         "description": "Uses Win-Stay, Lose-Shift, then flips five percent of its decisions.",
-        "origin": "Stochastic variant of Pavlov / Win-Stay, Lose-Shift.",
+        "origin": "Project variant of stochastic Win-Stay, Lose-Shift. It also flips its opening move, so it opens with defection 5% of the time. Axelrod-Python's StochasticWSLS always opens with cooperation. Otherwise the two match in distribution.",
         "notes": "Tests whether outcome-based adaptation remains stable with decision noise.",
     },
     "Appeaser": {
@@ -303,9 +305,9 @@ STRATEGY_PROFILES: dict[str, dict[str, str]] = {
         "origin": "Advanced research strategy based on zero-determinant IPD policies.",
         "notes": "Its theoretical payoff relationship is a long-run property and may be less visible in short or noisy matches.",
     },
-    "ZDGenerous2": {
+    "ZDGTFT2": {
         "description": "Uses a generous zero-determinant memory-one probability vector.",
-        "origin": "Advanced research strategy based on generous zero-determinant policies.",
+        "origin": "The generous zero-determinant strategy ZDGTFT-2 of Stewart and Plotkin (2012), with probability vector (1, 1/8, 1, 1/4). Matches Axelrod-Python's ZDGTFT2. It is not Axelrod-Python's ZDGen2, which is a different strategy.",
         "notes": "Designed for research comparisons with extortionate and ordinary memory-one strategies.",
     },
     "ZDEqualizer": {
@@ -398,11 +400,11 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "RandomStranger",
         "MarkedMan",
         "Lottery",
-        "StochasticPavlov",
+        "FlippingPavlov",
         "ReactivePlayer",
         "MemoryOnePlayer",
         "ZDExtort2",
-        "ZDGenerous2",
+        "ZDGTFT2",
         "ZDEqualizer",
     }
 
@@ -440,13 +442,13 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "Thief",
         "OneStepBehind",
         "Parrot",
-        "StochasticPavlov",
+        "FlippingPavlov",
         "Appeaser",
         "Forgiver",
         "ReactivePlayer",
         "MemoryOnePlayer",
         "ZDExtort2",
-        "ZDGenerous2",
+        "ZDGTFT2",
         "ZDEqualizer",
     }:
         memory = 1
@@ -475,7 +477,7 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         memory = "unknown"
 
     # Primary tendency (very rough)
-    primary_coop = nm in {"MrNiceGuy", "TitForTat", "WinStayLoseShift", "TitForTwoTats", "TwoTitsForTat", "HardTitForTat", "SoftMajority", "ExtendingGradual", "GenerousTitForTat", "Pushover", "KeepingPeace", "RearmingGrudger", "Forgiver", "ZDGenerous2"}
+    primary_coop = nm in {"MrNiceGuy", "TitForTat", "WinStayLoseShift", "TitForTwoTats", "TwoTitsForTat", "HardTitForTat", "SoftMajority", "ExtendingGradual", "GenerousTitForTat", "Pushover", "KeepingPeace", "RearmingGrudger", "Forgiver", "ZDGTFT2"}
     primary_defect = nm in {"BadCop", "HardMajority", "CalculatedDefector", "HoldingAGrudge", "Thief", "OneStepBehind", "DefectiveDeputy", "BadDivorce", "ParkBus"}
 
     # Uses turn counter / schedule
@@ -525,13 +527,13 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "PatternHunter",
         "EntropyBroker",
         "RearmingGrudger",
-        "StochasticPavlov",
+        "FlippingPavlov",
         "Appeaser",
         "Forgiver",
         "ReactivePlayer",
         "MemoryOnePlayer",
         "ZDExtort2",
-        "ZDGenerous2",
+        "ZDGTFT2",
         "ZDEqualizer",
         "HandshakeCDCC",
         "AdaptiveBestResponse",

@@ -152,8 +152,8 @@ to project-specific experimental policies:
 - **Testing and adaptive heuristics:** Prober, LongTermRelationship, KeepingPeace, ParkBus, Illuminati
 - **Experimental learners:** DebtCollector (repayable trust ledger), PatternHunter (transition prediction),
   EntropyBroker (recent-behavior uncertainty shield), AdaptiveBestResponse, and HedgeMetaStrategy
-- **Finite punishment and recovery:** RearmingGrudger, Appeaser, Forgiver, and StochasticPavlov
-- **Memory-one research policies:** ReactivePlayer, MemoryOnePlayer, ZDExtort2, ZDGenerous2, and ZDEqualizer
+- **Finite punishment and recovery:** RearmingGrudger, Appeaser, Forgiver, and FlippingPavlov
+- **Memory-one research policies:** ReactivePlayer, MemoryOnePlayer, ZDExtort2, ZDGTFT2, and ZDEqualizer
 - **Recognition:** HandshakeCDCC, which uses a legal C-D-C-C opening sequence to identify matching copies
 - **Schedules and novelty policies:** BadAlternator, RitualDefection, TripleThreat, Pattern, RandomPrime,
   Fibonacci, DefectiveFriedman, CooperativeProth, FriendlySquare, and Shootout
@@ -163,8 +163,8 @@ to project-specific experimental policies:
 
 Three strategies were renamed because they differ from published strategies with
 the same names: `Gradual` is now `ExtendingGradual`, `ForgetfulGrudger` is now
-`RearmingGrudger`, and `Handshake` is now `HandshakeCDCC`. The old names still
-work. See [docs/strategy-validation.md](docs/strategy-validation.md) for how
+`RearmingGrudger`, `Handshake` is now `HandshakeCDCC`, `StochasticPavlov` is now
+`FlippingPavlov`, and `ZDGenerous2` is now `ZDGTFT2`. The old names still work. See [docs/strategy-validation.md](docs/strategy-validation.md) for how
 strategies were checked against Axelrod-Python.
 
 The similarly named retaliation strategies intentionally differ:

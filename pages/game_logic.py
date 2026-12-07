@@ -375,8 +375,11 @@ class RearmingGrudger(Strategy):
         return "cooperate"
 
 
-class StochasticPavlov(Strategy):
-    """Win-Stay, Lose-Shift with a five percent decision-flip probability."""
+class FlippingPavlov(Strategy):
+    """Win-Stay, Lose-Shift with a five percent decision-flip probability.
+
+    The flip also applies to the opening move, unlike Axelrod-Python's StochasticWSLS.
+    """
 
     def __init__(self, name: str, flip_probability: float = 0.05):
         super().__init__(name)
@@ -477,8 +480,8 @@ class ZDExtort2(MemoryOnePlayer):
         super().__init__(name, (8 / 9, 1 / 2, 1 / 3, 0), 1.0)
 
 
-class ZDGenerous2(MemoryOnePlayer):
-    """A generous zero-determinant memory-one policy for the classic matrix."""
+class ZDGTFT2(MemoryOnePlayer):
+    """ZDGTFT-2 (Stewart and Plotkin, 2012): generous zero-determinant memory-one policy."""
 
     def __init__(self, name: str):
         super().__init__(name, (1.0, 1 / 8, 1.0, 1 / 4), 1.0)
@@ -1263,13 +1266,13 @@ def make_strategy_factories() -> list[Callable[[], Strategy]]:
         lambda: PatternHunter("PatternHunter"),
         lambda: EntropyBroker("EntropyBroker"),
         lambda: RearmingGrudger("RearmingGrudger"),
-        lambda: StochasticPavlov("StochasticPavlov"),
+        lambda: FlippingPavlov("FlippingPavlov"),
         lambda: Appeaser("Appeaser"),
         lambda: Forgiver("Forgiver"),
         lambda: ReactivePlayer("ReactivePlayer"),
         lambda: MemoryOnePlayer("MemoryOnePlayer"),
         lambda: ZDExtort2("ZDExtort2"),
-        lambda: ZDGenerous2("ZDGenerous2"),
+        lambda: ZDGTFT2("ZDGTFT2"),
         lambda: ZDEqualizer("ZDEqualizer"),
         lambda: HandshakeCDCC("HandshakeCDCC"),
         lambda: AdaptiveBestResponse("AdaptiveBestResponse"),
@@ -1498,11 +1501,11 @@ def _init_strategy_state(name: str, custom_config: Optional[dict] = None) -> dic
         return {"seen": 0, "debt": 0}
     if name == "RearmingGrudger":
         return {"seen": 0, "punish_left": 0}
-    if name in {"StochasticPavlov", "Appeaser"}:
+    if name in {"FlippingPavlov", "Appeaser"}:
         return {"last_move": "cooperate"}
     if name == "Forgiver":
         return {"seen": 0, "reconcile_next": False}
-    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGenerous2", "ZDEqualizer"}:
+    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGTFT2", "ZDEqualizer"}:
         return {"last_move": None}
     if name == "AdaptiveBestResponse":
         return {
@@ -1742,7 +1745,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         else:
             move = "cooperate"
         return move, {**state, "seen": seen, "punish_left": punish_left}, rng_state
-    if name == "StochasticPavlov":
+    if name == "FlippingPavlov":
         last_move = state.get("last_move", "cooperate")
         if last_move not in ("cooperate", "defect"):
             last_move = "cooperate"
@@ -1778,12 +1781,12 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         else:
             move = "cooperate"
         return move, {**state, "seen": seen, "reconcile_next": reconcile_next}, rng_state
-    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGenerous2", "ZDEqualizer"}:
+    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGTFT2", "ZDEqualizer"}:
         settings = {
             "ReactivePlayer": ((0.9, 0.2, 0.9, 0.2), 1.0),
             "MemoryOnePlayer": ((0.9, 0.2, 0.8, 0.1), 1.0),
             "ZDExtort2": ((8 / 9, 1 / 2, 1 / 3, 0), 1.0),
-            "ZDGenerous2": ((1.0, 1 / 8, 1.0, 1 / 4), 1.0),
+            "ZDGTFT2": ((1.0, 1 / 8, 1.0, 1 / 4), 1.0),
             "ZDEqualizer": ((0.75, 0.25, 0.50, 0.25), 1.0),
         }
         probabilities, opening = settings[name]

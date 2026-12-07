@@ -39,13 +39,13 @@ class NewStrategyBehaviorTests(unittest.TestCase):
         self.assertTrue(
             {
                 "RearmingGrudger",
-                "StochasticPavlov",
+                "FlippingPavlov",
                 "Appeaser",
                 "Forgiver",
                 "ReactivePlayer",
                 "MemoryOnePlayer",
                 "ZDExtort2",
-                "ZDGenerous2",
+                "ZDGTFT2",
                 "ZDEqualizer",
                 "HandshakeCDCC",
                 "AdaptiveBestResponse",
@@ -57,13 +57,13 @@ class NewStrategyBehaviorTests(unittest.TestCase):
     def test_all_twelve_new_strategies_can_play_a_human_match(self):
         for opponent in (
             "RearmingGrudger",
-            "StochasticPavlov",
+            "FlippingPavlov",
             "Appeaser",
             "Forgiver",
             "ReactivePlayer",
             "MemoryOnePlayer",
             "ZDExtort2",
-            "ZDGenerous2",
+            "ZDGTFT2",
             "ZDEqualizer",
             "HandshakeCDCC",
             "AdaptiveBestResponse",
