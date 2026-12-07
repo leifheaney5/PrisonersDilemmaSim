@@ -116,6 +116,13 @@ AXELROD_EQUIVALENTS = {
 }
 
 
+class ResearchPoolTests(unittest.TestCase):
+    def test_research_pool_is_exactly_the_validated_strategies(self):
+        from research.rank_stability import VALIDATED_STRATEGIES
+
+        self.assertEqual(set(VALIDATED_STRATEGIES), set(AXELROD_EQUIVALENTS))
+
+
 @unittest.skipIf(axl is None, "axelrod is not installed")
 class AxelrodReferenceTests(unittest.TestCase):
     def test_shared_strategies_reproduce_axelrod_moves(self):
