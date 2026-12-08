@@ -1,0 +1,699 @@
+{
+  "config": {
+    "pool": [
+      "MrNiceGuy",
+      "BadCop",
+      "TitForTat",
+      "SuspiciousTitForTat",
+      "TitForTwoTats",
+      "TwoTitsForTat",
+      "HardTitForTat",
+      "WinStayLoseShift",
+      "SoftMajority",
+      "HardMajority",
+      "Prober",
+      "Appeaser",
+      "ImSoRandom",
+      "GenerousTitForTat",
+      "Joss",
+      "MemoryOnePlayer",
+      "ReactivePlayer",
+      "ZDExtort2",
+      "ZDGTFT2",
+      "ZDEqualizer"
+    ],
+    "field_size": 8,
+    "field_count": 200,
+    "field_pairs": 500,
+    "rounds_per_match": 100,
+    "repetitions": 20,
+    "execution_error_rate": 0.0,
+    "own_move_memory": "executed",
+    "bootstrap_resamples": 200,
+    "seed": 1
+  },
+  "studies": [
+    {
+      "execution_error_rate": 0.0,
+      "baseline": {
+        "tau_between_fields_mean": 0.4795224210988539,
+        "bootstrap_tau_mean": 0.9653021970603439,
+        "pairs_order_depends_on_field": 118,
+        "pairs_evaluated": 190,
+        "winner": "SoftMajority",
+        "top3": [
+          "SoftMajority",
+          "ZDGTFT2",
+          "GenerousTitForTat"
+        ]
+      },
+      "field_size_sweep": [
+        {
+          "field_size": 6,
+          "tau_between_fields_mean": 0.5296526402393065,
+          "bootstrap_tau_mean": 0.9660000000000001,
+          "pairs_order_depends_on_field": 143,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "field_size": 8,
+          "tau_between_fields_mean": 0.4795224210988539,
+          "bootstrap_tau_mean": 0.9653021970603439,
+          "pairs_order_depends_on_field": 118,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "field_size": 12,
+          "tau_between_fields_mean": 0.689168253968254,
+          "bootstrap_tau_mean": 0.9620915316912633,
+          "pairs_order_depends_on_field": 62,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "field_size": 16,
+          "tau_between_fields_mean": 0.827267798867799,
+          "bootstrap_tau_mean": 0.9633157894736842,
+          "pairs_order_depends_on_field": 33,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        }
+      ],
+      "drop_one": [
+        {
+          "removed": "MrNiceGuy",
+          "tau_between_fields_mean": 0.6161908902300206,
+          "bootstrap_tau_mean": 0.9703207358211208,
+          "pairs_order_depends_on_field": 81,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "BadCop",
+          "tau_between_fields_mean": 0.5117908902300207,
+          "bootstrap_tau_mean": 0.963010622554227,
+          "pairs_order_depends_on_field": 104,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "TitForTat",
+          "tau_between_fields_mean": 0.4514666666666666,
+          "bootstrap_tau_mean": 0.9605694670160676,
+          "pairs_order_depends_on_field": 112,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "SuspiciousTitForTat",
+          "tau_between_fields_mean": 0.46529689425341597,
+          "bootstrap_tau_mean": 0.9712717366413105,
+          "pairs_order_depends_on_field": 108,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "TitForTwoTats",
+          "tau_between_fields_mean": 0.4733560386016908,
+          "bootstrap_tau_mean": 0.9615488059965593,
+          "pairs_order_depends_on_field": 107,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "TwoTitsForTat",
+          "tau_between_fields_mean": 0.4737499654217046,
+          "bootstrap_tau_mean": 0.9591664734834159,
+          "pairs_order_depends_on_field": 111,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "HardTitForTat",
+          "tau_between_fields_mean": 0.4734832987550379,
+          "bootstrap_tau_mean": 0.9706867695732471,
+          "pairs_order_depends_on_field": 108,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "WinStayLoseShift",
+          "tau_between_fields_mean": 0.49081663208837123,
+          "bootstrap_tau_mean": 0.9673684210526318,
+          "pairs_order_depends_on_field": 107,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "SoftMajority",
+          "tau_between_fields_mean": 0.47492726015334713,
+          "bootstrap_tau_mean": 0.9581138419044686,
+          "pairs_order_depends_on_field": 116,
+          "pairs_evaluated": 171,
+          "winner": "ZDGTFT2",
+          "top3": [
+            "ZDGTFT2",
+            "GenerousTitForTat",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "HardMajority",
+          "tau_between_fields_mean": 0.5256166320883713,
+          "bootstrap_tau_mean": 0.9758917914286723,
+          "pairs_order_depends_on_field": 104,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "Prober",
+          "tau_between_fields_mean": 0.5774893719350241,
+          "bootstrap_tau_mean": 0.9811111111111112,
+          "pairs_order_depends_on_field": 90,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "Appeaser",
+          "tau_between_fields_mean": 0.5484924085250172,
+          "bootstrap_tau_mean": 0.9651461988304095,
+          "pairs_order_depends_on_field": 99,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "ImSoRandom",
+          "tau_between_fields_mean": 0.5803534423024436,
+          "bootstrap_tau_mean": 0.9497076023391813,
+          "pairs_order_depends_on_field": 90,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "GenerousTitForTat",
+          "tau_between_fields_mean": 0.5026201089691102,
+          "bootstrap_tau_mean": 0.9676608187134502,
+          "pairs_order_depends_on_field": 113,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "Joss",
+          "tau_between_fields_mean": 0.5043144008529081,
+          "bootstrap_tau_mean": 0.9685230268831887,
+          "pairs_order_depends_on_field": 107,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "GenerousTitForTat",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "MemoryOnePlayer",
+          "tau_between_fields_mean": 0.546466453300382,
+          "bootstrap_tau_mean": 0.9730994152046785,
+          "pairs_order_depends_on_field": 104,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "ReactivePlayer",
+          "tau_between_fields_mean": 0.5493223014563707,
+          "bootstrap_tau_mean": 0.9642105263157896,
+          "pairs_order_depends_on_field": 104,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "ZDExtort2",
+          "tau_between_fields_mean": 0.5244652407676036,
+          "bootstrap_tau_mean": 0.9676456621543064,
+          "pairs_order_depends_on_field": 104,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "ZDGTFT2",
+          "tau_between_fields_mean": 0.5192817558928307,
+          "bootstrap_tau_mean": 0.9589906913940724,
+          "pairs_order_depends_on_field": 112,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "GenerousTitForTat",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "ZDEqualizer",
+          "tau_between_fields_mean": 0.5586726461228514,
+          "bootstrap_tau_mean": 0.9603942001660023,
+          "pairs_order_depends_on_field": 94,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        }
+      ]
+    },
+    {
+      "execution_error_rate": 0.05,
+      "baseline": {
+        "tau_between_fields_mean": 0.34696946594905703,
+        "bootstrap_tau_mean": 0.9167314232462138,
+        "pairs_order_depends_on_field": 157,
+        "pairs_evaluated": 190,
+        "winner": "SoftMajority",
+        "top3": [
+          "SoftMajority",
+          "ZDGTFT2",
+          "TitForTwoTats"
+        ]
+      },
+      "field_size_sweep": [
+        {
+          "field_size": 6,
+          "tau_between_fields_mean": 0.32133333333333325,
+          "bootstrap_tau_mean": 0.9175087270121014,
+          "pairs_order_depends_on_field": 172,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "field_size": 8,
+          "tau_between_fields_mean": 0.34696946594905703,
+          "bootstrap_tau_mean": 0.9167314232462138,
+          "pairs_order_depends_on_field": 157,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "field_size": 12,
+          "tau_between_fields_mean": 0.5294634920634921,
+          "bootstrap_tau_mean": 0.9185256247423209,
+          "pairs_order_depends_on_field": 102,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "field_size": 16,
+          "tau_between_fields_mean": 0.7429916553465505,
+          "bootstrap_tau_mean": 0.9148174247679409,
+          "pairs_order_depends_on_field": 51,
+          "pairs_evaluated": 190,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        }
+      ],
+      "drop_one": [
+        {
+          "removed": "MrNiceGuy",
+          "tau_between_fields_mean": 0.4594666666666667,
+          "bootstrap_tau_mean": 0.9294583559049563,
+          "pairs_order_depends_on_field": 115,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "BadCop",
+          "tau_between_fields_mean": 0.3337333333333333,
+          "bootstrap_tau_mean": 0.9139021133636964,
+          "pairs_order_depends_on_field": 137,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "MrNiceGuy",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "TitForTat",
+          "tau_between_fields_mean": 0.2922666666666667,
+          "bootstrap_tau_mean": 0.8924089532091848,
+          "pairs_order_depends_on_field": 147,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "SuspiciousTitForTat",
+          "tau_between_fields_mean": 0.2752,
+          "bootstrap_tau_mean": 0.8913450292397661,
+          "pairs_order_depends_on_field": 151,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "TitForTwoTats",
+          "tau_between_fields_mean": 0.2824,
+          "bootstrap_tau_mean": 0.9140176984566153,
+          "pairs_order_depends_on_field": 142,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "TwoTitsForTat",
+          "tau_between_fields_mean": 0.27493333333333336,
+          "bootstrap_tau_mean": 0.8970995526521848,
+          "pairs_order_depends_on_field": 149,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "HardTitForTat",
+          "tau_between_fields_mean": 0.30773333333333336,
+          "bootstrap_tau_mean": 0.9049552601819221,
+          "pairs_order_depends_on_field": 147,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "WinStayLoseShift",
+          "tau_between_fields_mean": 0.3645333333333333,
+          "bootstrap_tau_mean": 0.9133918128654972,
+          "pairs_order_depends_on_field": 146,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "SoftMajority",
+          "tau_between_fields_mean": 0.27640000000000003,
+          "bootstrap_tau_mean": 0.9126315789473685,
+          "pairs_order_depends_on_field": 157,
+          "pairs_evaluated": 171,
+          "winner": "ZDGTFT2",
+          "top3": [
+            "ZDGTFT2",
+            "TitForTwoTats",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "HardMajority",
+          "tau_between_fields_mean": 0.28306666666666674,
+          "bootstrap_tau_mean": 0.8883463860617149,
+          "pairs_order_depends_on_field": 154,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "GenerousTitForTat"
+          ]
+        },
+        {
+          "removed": "Prober",
+          "tau_between_fields_mean": 0.3224,
+          "bootstrap_tau_mean": 0.9266351513233962,
+          "pairs_order_depends_on_field": 151,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "MrNiceGuy",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "Appeaser",
+          "tau_between_fields_mean": 0.4069333333333333,
+          "bootstrap_tau_mean": 0.9123391812865498,
+          "pairs_order_depends_on_field": 131,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "MrNiceGuy"
+          ]
+        },
+        {
+          "removed": "ImSoRandom",
+          "tau_between_fields_mean": 0.4148,
+          "bootstrap_tau_mean": 0.9332748538011697,
+          "pairs_order_depends_on_field": 135,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "GenerousTitForTat",
+          "tau_between_fields_mean": 0.2969333333333333,
+          "bootstrap_tau_mean": 0.9001169590643275,
+          "pairs_order_depends_on_field": 157,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "Joss",
+          "tau_between_fields_mean": 0.30360000000000004,
+          "bootstrap_tau_mean": 0.8925995483648199,
+          "pairs_order_depends_on_field": 153,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "MemoryOnePlayer",
+          "tau_between_fields_mean": 0.29866666666666664,
+          "bootstrap_tau_mean": 0.9104093567251462,
+          "pairs_order_depends_on_field": 153,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "ReactivePlayer",
+          "tau_between_fields_mean": 0.3192,
+          "bootstrap_tau_mean": 0.8998094048443649,
+          "pairs_order_depends_on_field": 154,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        },
+        {
+          "removed": "ZDExtort2",
+          "tau_between_fields_mean": 0.3337333333333333,
+          "bootstrap_tau_mean": 0.9137856695386471,
+          "pairs_order_depends_on_field": 148,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "ZDGTFT2"
+          ]
+        },
+        {
+          "removed": "ZDGTFT2",
+          "tau_between_fields_mean": 0.2994666666666667,
+          "bootstrap_tau_mean": 0.897953216374269,
+          "pairs_order_depends_on_field": 154,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "TitForTwoTats",
+            "ReactivePlayer"
+          ]
+        },
+        {
+          "removed": "ZDEqualizer",
+          "tau_between_fields_mean": 0.3588,
+          "bootstrap_tau_mean": 0.9176023391812865,
+          "pairs_order_depends_on_field": 142,
+          "pairs_evaluated": 171,
+          "winner": "SoftMajority",
+          "top3": [
+            "SoftMajority",
+            "ZDGTFT2",
+            "TitForTwoTats"
+          ]
+        }
+      ]
+    }
+  ]
+}
