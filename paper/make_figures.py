@@ -1,4 +1,4 @@
-"""Figures 2 to 7 of the paper, built from research/results and one simulated payoff tensor.
+"""Figures 1 to 7 of the paper, built from research/results and one simulated payoff tensor.
 
 Run from the repository root:  PYTHONPATH=. python paper/make_figures.py
 """
@@ -41,6 +41,39 @@ design_runs = [load("library_pool0_design.json"), load("library_pool0_design_see
 def short(name):
     return name.replace("TitForTat", "TFT").replace("Tit", "T")
 
+
+# Figure 1: agreement between rankings, and field size.
+tau_fields = np.array([[x["studies"][i]["baseline"]["tau_between_fields_mean"] for x in sens] for i in range(4)])
+tau_split = np.array([[x["studies"][i]["matched_split_baseline"]["mean"] for x in sens] for i in range(4)])
+tau_boot = np.array([[x["studies"][i]["baseline"]["bootstrap_tau_mean"] for x in sens] for i in range(4)])
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.6, 2.7))
+for y, label, ls, mk in (
+    (tau_boot, "Whole-pool bootstrap", "--", "s"),
+    (tau_split, "Same field, split halves", "-.", "^"),
+    (tau_fields, "Between different fields", "-", "o"),
+):
+    ax.plot(NOISE, y.mean(1), ls, marker=mk, color="black", ms=4, lw=1.1, label=label)
+    ax.fill_between(NOISE, y.min(1), y.max(1), color="black", alpha=0.12, lw=0)
+ax.set_xlabel("Execution error rate (%)")
+ax.set_ylabel("Kendall $\\tau_b$")
+ax.set_ylim(0, 1.02)
+ax.set_xticks(NOISE)
+ax.legend(frameon=False, fontsize=7.5, loc="lower left")
+ax.set_title("(a) Agreement between rankings", fontsize=9)
+sizes = [6, 8, 12, 16]
+for i, (study, ls, mk, label) in enumerate(((0, "-", "o", "0% noise"), (2, "--", "s", "5% noise"))):
+    y = np.array([[x["studies"][study]["field_size_sweep"][j]["tau_between_fields_mean"] for x in sens] for j in range(4)])
+    bx.plot(sizes, y.mean(1), ls, marker=mk, color="black", ms=4, lw=1.1, label=label)
+    bx.fill_between(sizes, y.min(1), y.max(1), color="black", alpha=0.12, lw=0)
+bx.set_xlabel("Field size (opponents of 20)")
+bx.set_ylabel("Kendall $\\tau_b$ between fields")
+bx.set_ylim(0, 1.02)
+bx.set_xticks(sizes)
+bx.legend(frameon=False, fontsize=7.5, loc="lower right")
+bx.set_title("(b) Field size (overlap-confounded)", fontsize=9)
+fig.tight_layout()
+fig.savefig("paper/fig1.pdf")
+plt.close(fig)
 
 # Figure 2: payoff matrix of the 20-strategy pool, ordered by full-pool score.
 pool = NOISE_VALIDATED_STRATEGIES + VALIDATED_STOCHASTIC_STRATEGIES
