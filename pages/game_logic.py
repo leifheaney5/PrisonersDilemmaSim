@@ -85,9 +85,7 @@ class Strategy:
         raise NotImplementedError
 
 
-# ----------------------------
 # Number helpers (for novelty strategies)
-# ----------------------------
 
 
 def _is_prime(n: int) -> bool:
@@ -1516,9 +1514,7 @@ def strategy_summary(df: pd.DataFrame) -> pd.DataFrame:
     return out.sort_values("total_points", ascending=False, ignore_index=True)
 
 
-# ----------------------------
 # Real-time / incremental experiment runner
-# ----------------------------
 
 
 def _lcg_next(state: int) -> int:

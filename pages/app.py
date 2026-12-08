@@ -128,9 +128,7 @@ except ImportError:
     )
 
 
-# ----------------------------
 # Data helpers
-# ----------------------------
 
 
 @lru_cache(maxsize=16)
@@ -143,9 +141,7 @@ def get_results(rounds_per_match: int, repetitions: int, seed: int, horizon_know
     )
 
 
-# ----------------------------
 # App + layout
-# ----------------------------
 
 _BASE_DIR = Path(__file__).resolve().parent.parent
 _ASSETS_DIR = _BASE_DIR / "assets"
@@ -548,9 +544,7 @@ def catch_all(path):
     return app.index()
 
 
-# ----------------------------
 # Pages
-# ----------------------------
 
 def about_page() -> html.Div:
     return html.Div(
@@ -2561,9 +2555,7 @@ def experiment_page() -> html.Div:
     )
 
 
-# ----------------------------
 # Routing
-# ----------------------------
 
 
 def not_found_page(pathname: str) -> html.Div:
@@ -2632,9 +2624,7 @@ def update_payoff_lesson(player_move: str, opponent_move: str):
     ]
 
 
-# ----------------------------
 # Profile callbacks
-# ----------------------------
 
 
 @callback(
@@ -3343,9 +3333,7 @@ def export_explore(_csv, _png, _pdf, sim_settings: dict):
     return dash.no_update
 
 
-# ----------------------------
 # Experiment callbacks
-# ----------------------------
 
 
 @callback(
