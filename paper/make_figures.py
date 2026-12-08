@@ -35,7 +35,7 @@ main = [load(f"rank_stability_seed{s}.json") for s in range(5)]
 sens = [load(f"sensitivity_seed{s}.json") for s in range(5)]
 pool0 = load("library_pool0_replicate.json")
 pool1 = load("library_pool1_replicate.json")
-design = load("library_pool0_design.json")
+design_runs = [load("library_pool0_design.json"), load("library_pool0_design_seed1.json"), load("library_pool0_design_seed2.json")]
 
 
 def short(name):
@@ -154,7 +154,7 @@ plt.close(fig)
 
 # Figure 6: core plus disjoint extras.
 fig, axes = plt.subplots(1, 2, figsize=(6.8, 2.8), sharey=True)
-for ax, data, title in ((axes[0], pool0, "Library pool 0 (3 seeds)"), (axes[1], pool1, "Library pool 1 (1 seed)")):
+for ax, data, title in ((axes[0], pool0, "Library pool 0 (3 seeds)"), (axes[1], pool1, "Library pool 1 (3 seeds)")):
     for noise, mk, grey in ((0.0, "o", "0.0"), (0.05, "s", "0.35"), (0.1, "^", "0.6")):
         runs = [r for r in data["runs"] if r["noise"] == noise]
         extras = [row["extras"] for row in runs[0]["core_extras"]]
@@ -177,10 +177,17 @@ labels = {"rounds10": "10 rounds", "rounds50": "50 rounds", "rounds200": "200 ro
 fig, ax = plt.subplots(figsize=(5.2, 2.8))
 y = np.arange(len(labels))
 for noise, mk, off in ((0.0, "o", -0.12), (0.05, "s", 0.12)):
-    vals = {r["design"]: r["full_pool_ranking_tau_vs_base"] for r in design["runs"] if r["noise"] == noise}
-    boot = [r["whole_pool_bootstrap"]["mean"] for r in design["runs"] if r["noise"] == noise and r["design"] == "base"][0]
-    ax.plot([vals[k] for k in labels], y + off, mk, color="black" if noise == 0 else "white", mec="black", ms=5, label=f"{int(noise * 100)}% noise")
-    ax.axvline(boot, color="black" if noise == 0 else "0.5", lw=0.7, ls=":")
+    per_seed = []
+    boots = []
+    for data in design_runs:
+        per_seed.append({r["design"]: r["full_pool_ranking_tau_vs_base"] for r in data["runs"] if r["noise"] == noise})
+        boots.append([r["whole_pool_bootstrap"]["mean"] for r in data["runs"] if r["noise"] == noise and r["design"] == "base"][0])
+    mean = [np.mean([v[k] for v in per_seed]) for k in labels]
+    lo = [min(v[k] for v in per_seed) for k in labels]
+    hi = [max(v[k] for v in per_seed) for k in labels]
+    ax.hlines(y + off, lo, hi, color="0.6", lw=1)
+    ax.plot(mean, y + off, mk, color="black" if noise == 0 else "white", mec="black", ms=5, label=f"{int(noise * 100)}% noise")
+    ax.axvline(np.mean(boots), color="black" if noise == 0 else "0.5", lw=0.7, ls=":")
 ax.set_yticks(y)
 ax.set_yticklabels(list(labels.values()))
 ax.invert_yaxis()

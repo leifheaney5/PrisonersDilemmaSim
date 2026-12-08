@@ -15,7 +15,7 @@ space of strategies.
 
 | Noise | Tau between fields | Bootstrap tau (sampling noise) |
 |---|---|---|
-| 0% | 0.48 to 0.57 | about 0.97 |
+| 0% | 0.48 to 0.56 | about 0.97 |
 | 1% | 0.44 to 0.51 | about 0.95 |
 | 5% | 0.30 to 0.38 | about 0.91 |
 | 10% | 0.18 to 0.26 | about 0.85 |
@@ -60,7 +60,7 @@ TitForTwoTats) in one seed each; at 10%, TwoTitsForTat (two seeds) and HardTitFo
 each case to ZDGTFT2; none at 1% or 5%. So the leader's margin is narrow in some seeds and the
 identity of the winner depends on who else is in the pool. This corrects an earlier three-seed note
 that said no other removal changed the winner. Removing SoftMajority does not remove the field effect
-(tau between fields 0.47 to 0.52 at 0% and 0.11 to 0.20 at 10%, versus 0.48 to 0.57 and 0.18 to 0.26
+(tau between fields 0.47 to 0.52 at 0% and 0.11 to 0.20 at 10%, versus 0.48 to 0.56 and 0.18 to 0.26
 with it).
 
 ## Additional studies on Axelrod-Python pools
@@ -68,27 +68,27 @@ with it).
 Run with `python -m research.extended_studies replicate|design` (results in
 `research/results/library_*.json`). Pools are random samples of 50 strategies from the 224 library
 strategies that do not inspect source or state, use the game payoffs, use the match length, or run
-slowly (two independent draws, pool 0 with seeds 0 to 2 and pool 1 with seed 0). Matches use the
+slowly (two independent draws, each with seeds 0 to 2). Matches use the
 library's own engine and noise model, 100 rounds, 20 repetitions, fields of 8.
 
 ### Replication of the main result
 
 | Noise | Between fields, pool 0 | Same-field split halves, pool 0 | Between fields, pool 1 | Split halves, pool 1 |
 |---|---|---|---|---|
-| 0% | 0.48 to 0.50 | 0.94 | 0.56 | 0.87 |
-| 1% | 0.47 to 0.54 | 0.85 to 0.86 | 0.53 | 0.81 |
-| 5% | 0.48 to 0.53 | 0.84 to 0.85 | 0.46 | 0.79 |
-| 10% | 0.54 to 0.62 | 0.83 to 0.84 | 0.42 | 0.77 |
+| 0% | 0.48 to 0.50 | 0.94 | 0.56 to 0.60 | 0.87 |
+| 1% | 0.47 to 0.54 | 0.84 to 0.86 | 0.46 to 0.53 | 0.81 |
+| 5% | 0.48 to 0.53 | 0.84 to 0.85 | 0.37 to 0.46 | 0.79 |
+| 10% | 0.54 to 0.62 | 0.83 to 0.84 | 0.30 to 0.42 | 0.75 to 0.77 |
 
 The field effect replicates: between-field agreement is below the matched baseline at every noise
 level in both pools. The noise trend does not replicate: in the 20-strategy pool agreement fell with
 noise, in library pool 0 it is flat or rises slightly, and in library pool 1 it falls. Whether noise
-reduces agreement between fields depends on the pool. The gap to the baseline is about 0.45 at 0%
-and 0.25 at 10% in pool 0, and 0.31 to 0.36 in pool 1.
+reduces agreement between fields depends on the pool. The gap to the baseline is 0.44 to 0.46 at 0%
+and 0.23 to 0.28 at 10% in pool 0, and 0.27 to 0.46 overall in pool 1.
 
 The leader differs by pool, seed and noise level (OmegaTFT in 8 of 12 pool-0 runs, SecondByBorufsen
-in 2, EvolvedFSM16Noise05 in 2; EvolvedFSM4 or SecondByMikkelson in pool 1). Margins over second
-place are 0.000 to 0.05 points per round, and removing one other strategy changed the leader in
+in 2, EvolvedFSM16Noise05 in 2; EvolvedFSM4 without noise, SecondByMikkelson otherwise, in pool 1). Margins over second
+place are 0.001 to 0.051 points per round, and removing one other strategy changed the leader in
 0 to 27% of cases.
 
 ### Field size without the overlap confound (core plus disjoint extras)
@@ -100,30 +100,29 @@ the same field in brackets.
 | Noise | e=2 | e=4 | e=8 | e=12 | e=20 |
 |---|---|---|---|---|---|
 | 0% | 0.73 (0.94) | 0.68 (0.94) | 0.66 (0.96) | 0.67 (0.96) | 0.70 (0.96) |
-| 5% | 0.73 (0.85) | 0.67 (0.86) | 0.62 (0.87) | 0.62 (0.87) | 0.64 (0.89) |
+| 5% | 0.73 (0.85) | 0.66 (0.86) | 0.62 (0.87) | 0.62 (0.87) | 0.64 (0.89) |
 | 10% | 0.76 (0.84) | 0.71 (0.85) | 0.65 (0.86) | 0.65 (0.87) | 0.65 (0.88) |
 
 Changing even two of the opponents lowers agreement to about 0.73. It falls to about 0.65 by eight
-and does not recover with more different opponents. In pool 1 (one seed) the same pattern holds and
-noise lowers agreement more (0.67 to 0.75 at 0% against 0.41 to 0.63 at 10%).
+and does not recover with more different opponents. In pool 1 (3 seeds) the same pattern holds and
+noise lowers agreement more (0.67 to 0.76 at 0% against 0.41 to 0.64 at 10%).
 
-### Match length and payoff matrix (pool of 49, one seed)
+### Match length and payoff matrix (pool of 49, 3 seeds)
 
 Kendall tau between the full-pool ranking and the ranking of the base design (100 rounds, R=3, S=0,
-T=5, P=1). The whole-pool bootstrap for the base design is 0.99 at 0% noise and 0.96 at 5%.
+T=5, P=1). Mean of three seeds, range in brackets. The whole-pool bootstrap for the base design is 0.99 at 0% noise and 0.96 at 5%.
 
 | Design | 0% noise | 5% noise |
 |---|---|---|
-| 10 rounds | 0.40 | 0.42 |
-| 50 rounds | 0.91 | 0.90 |
-| 200 rounds | 0.95 | 0.87 |
-| R=4 (milder dilemma) | 0.84 | 0.52 |
-| T=4 (weaker temptation) | 0.91 | 0.69 |
+| 10 rounds | 0.41 (0.40 to 0.41) | 0.42 (0.40 to 0.43) |
+| 50 rounds | 0.91 (0.90 to 0.91) | 0.88 (0.86 to 0.90) |
+| 200 rounds | 0.94 (0.93 to 0.95) | 0.86 (0.85 to 0.87) |
+| R=4 (milder dilemma) | 0.84 (0.84 to 0.85) | 0.53 (0.52 to 0.55) |
+| T=4 (weaker temptation) | 0.91 (0.91 to 0.92) | 0.69 (0.68 to 0.70) |
 
 ZDGTFT2 was excluded because it raises an error under the other payoff matrices. Rankings from
 10-round matches share little with those from 100 rounds; 50 rounds or more are close. Changing
-the payoff matrix changes the ranking more under noise than without it. One seed was run, so these
-values include some seed variation as well as the design effect.
+the payoff matrix changes the ranking more under noise than without it. The seed-to-seed range is at most 0.04.
 
 ## Limits
 
