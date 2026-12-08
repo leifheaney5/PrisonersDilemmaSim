@@ -1,0 +1,1337 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {
+      "schema_version": 1,
+      "app_version": "1.5.0",
+      "config": {
+        "pool": [
+          "MrNiceGuy",
+          "BadCop",
+          "TitForTat",
+          "SuspiciousTitForTat",
+          "TitForTwoTats",
+          "TwoTitsForTat",
+          "HardTitForTat",
+          "WinStayLoseShift",
+          "SoftMajority",
+          "HardMajority",
+          "Prober",
+          "Appeaser",
+          "ImSoRandom",
+          "GenerousTitForTat",
+          "Joss",
+          "MemoryOnePlayer",
+          "ReactivePlayer",
+          "ZDExtort2",
+          "ZDGTFT2",
+          "ZDEqualizer"
+        ],
+        "field_size": 8,
+        "field_count": 200,
+        "field_pairs": 500,
+        "rounds_per_match": 100,
+        "repetitions": 20,
+        "execution_error_rate": 0.0,
+        "own_move_memory": "executed",
+        "bootstrap_resamples": 200,
+        "seed": 0
+      },
+      "results": {
+        "composition": {
+          "fields": 200,
+          "field_size": 8,
+          "kendall_tau_between_fields": {
+            "n": 500,
+            "mean": 0.5647171748539989,
+            "q05": 0.0,
+            "q50": 0.6666666666666666,
+            "q95": 1.0
+          },
+          "pairwise_order_consistency": {
+            "n": 190,
+            "mean": 0.8226132798118359,
+            "q05": 0.5454545454545454,
+            "q50": 0.8464646464646465,
+            "q95": 1.0
+          },
+          "pairs_with_consistency_below_0.9": 108,
+          "pairs_evaluated": 190
+        },
+        "sampling_noise": {
+          "bootstrap_resamples": 200,
+          "kendall_tau_vs_point_estimate": {
+            "n": 200,
+            "mean": 0.9723684210526318,
+            "q05": 0.9368421052631579,
+            "q50": 0.9789473684210527,
+            "q95": 1.0
+          }
+        },
+        "per_strategy": [
+          {
+            "strategy": "MrNiceGuy",
+            "fields": 79,
+            "mean_rank_percentile": 0.45027124773960203,
+            "std_rank_percentile": 0.3693841409048594,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.26582278481012656
+          },
+          {
+            "strategy": "BadCop",
+            "fields": 81,
+            "mean_rank_percentile": 0.8589065255731922,
+            "std_rank_percentile": 0.229466750861243,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.024691358024691357
+          },
+          {
+            "strategy": "TitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.3019891500904158,
+            "std_rank_percentile": 0.19419014479072405,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.7142857142857143,
+            "win_rate": 0.11392405063291139
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "fields": 80,
+            "mean_rank_percentile": 0.6910714285714286,
+            "std_rank_percentile": 0.24058151276794792,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.025
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "fields": 90,
+            "mean_rank_percentile": 0.24285714285714285,
+            "std_rank_percentile": 0.2375708511098366,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.26666666666666666
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "fields": 87,
+            "mean_rank_percentile": 0.5714285714285714,
+            "std_rank_percentile": 0.2133257094579556,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.011494252873563218
+          },
+          {
+            "strategy": "HardTitForTat",
+            "fields": 69,
+            "mean_rank_percentile": 0.48654244306418215,
+            "std_rank_percentile": 0.236206388355307,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.057971014492753624
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "fields": 78,
+            "mean_rank_percentile": 0.41575091575091566,
+            "std_rank_percentile": 0.2368309629039326,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.05128205128205128
+          },
+          {
+            "strategy": "SoftMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.056057866184448454,
+            "std_rank_percentile": 0.09754867239971916,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.42857142857142855,
+            "win_rate": 0.7088607594936709
+          },
+          {
+            "strategy": "HardMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.5714285714285714,
+            "std_rank_percentile": 0.22037754410968713,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.012658227848101266
+          },
+          {
+            "strategy": "Prober",
+            "fields": 84,
+            "mean_rank_percentile": 0.5765306122448979,
+            "std_rank_percentile": 0.3159560041916538,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.08333333333333333
+          },
+          {
+            "strategy": "Appeaser",
+            "fields": 87,
+            "mean_rank_percentile": 0.4170771756978654,
+            "std_rank_percentile": 0.261913769785022,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.06896551724137931
+          },
+          {
+            "strategy": "ImSoRandom",
+            "fields": 80,
+            "mean_rank_percentile": 0.6035714285714285,
+            "std_rank_percentile": 0.29963838750284666,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0375
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.16817359855334538,
+            "std_rank_percentile": 0.17717828157563675,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.7142857142857143,
+            "win_rate": 0.379746835443038
+          },
+          {
+            "strategy": "Joss",
+            "fields": 83,
+            "mean_rank_percentile": 0.8537005163511187,
+            "std_rank_percentile": 0.14195221755948545,
+            "min_rank_percentile": 0.5714285714285714,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "fields": 78,
+            "mean_rank_percentile": 0.5567765567765568,
+            "std_rank_percentile": 0.19082807732792828,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.01282051282051282
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "fields": 75,
+            "mean_rank_percentile": 0.39809523809523806,
+            "std_rank_percentile": 0.2204427620446371,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.05333333333333334
+          },
+          {
+            "strategy": "ZDExtort2",
+            "fields": 78,
+            "mean_rank_percentile": 0.9285714285714288,
+            "std_rank_percentile": 0.09362181625737771,
+            "min_rank_percentile": 0.7142857142857143,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "fields": 75,
+            "mean_rank_percentile": 0.1238095238095238,
+            "std_rank_percentile": 0.12848321488792422,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.7142857142857143,
+            "win_rate": 0.36
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "fields": 80,
+            "mean_rank_percentile": 0.6946428571428571,
+            "std_rank_percentile": 0.2091573838631804,
+            "min_rank_percentile": 0.14285714285714285,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0
+          }
+        ],
+        "full_pool_ranking": [
+          {
+            "strategy": "SoftMajority",
+            "mean_payoff": 2.647789473684211
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "mean_payoff": 2.6140789473684207
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "mean_payoff": 2.6027894736842105
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "mean_payoff": 2.5327894736842103
+          },
+          {
+            "strategy": "TitForTat",
+            "mean_payoff": 2.50121052631579
+          },
+          {
+            "strategy": "MrNiceGuy",
+            "mean_payoff": 2.4629999999999996
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "mean_payoff": 2.3685526315789476
+          },
+          {
+            "strategy": "Appeaser",
+            "mean_payoff": 2.3682631578947366
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "mean_payoff": 2.3110263157894733
+          },
+          {
+            "strategy": "Prober",
+            "mean_payoff": 2.2161578947368423
+          },
+          {
+            "strategy": "HardTitForTat",
+            "mean_payoff": 2.2080789473684215
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "mean_payoff": 2.205236842105263
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "mean_payoff": 2.1899473684210524
+          },
+          {
+            "strategy": "HardMajority",
+            "mean_payoff": 2.156657894736842
+          },
+          {
+            "strategy": "ImSoRandom",
+            "mean_payoff": 2.1542105263157896
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "mean_payoff": 2.0980789473684216
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "mean_payoff": 2.085605263157895
+          },
+          {
+            "strategy": "Joss",
+            "mean_payoff": 1.990921052631579
+          },
+          {
+            "strategy": "ZDExtort2",
+            "mean_payoff": 1.8518421052631577
+          },
+          {
+            "strategy": "BadCop",
+            "mean_payoff": 1.7497894736842106
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "app_version": "1.5.0",
+      "config": {
+        "pool": [
+          "MrNiceGuy",
+          "BadCop",
+          "TitForTat",
+          "SuspiciousTitForTat",
+          "TitForTwoTats",
+          "TwoTitsForTat",
+          "HardTitForTat",
+          "WinStayLoseShift",
+          "SoftMajority",
+          "HardMajority",
+          "Prober",
+          "Appeaser",
+          "ImSoRandom",
+          "GenerousTitForTat",
+          "Joss",
+          "MemoryOnePlayer",
+          "ReactivePlayer",
+          "ZDExtort2",
+          "ZDGTFT2",
+          "ZDEqualizer"
+        ],
+        "field_size": 8,
+        "field_count": 200,
+        "field_pairs": 500,
+        "rounds_per_match": 100,
+        "repetitions": 20,
+        "execution_error_rate": 0.01,
+        "own_move_memory": "executed",
+        "bootstrap_resamples": 200,
+        "seed": 0
+      },
+      "results": {
+        "composition": {
+          "fields": 200,
+          "field_size": 8,
+          "kendall_tau_between_fields": {
+            "n": 500,
+            "mean": 0.4491207123581554,
+            "q05": -0.3333333333333333,
+            "q50": 0.6,
+            "q95": 1.0
+          },
+          "pairwise_order_consistency": {
+            "n": 190,
+            "mean": 0.7792081380611459,
+            "q05": 0.5172413793103448,
+            "q50": 0.7923850574712643,
+            "q95": 1.0
+          },
+          "pairs_with_consistency_below_0.9": 130,
+          "pairs_evaluated": 190
+        },
+        "sampling_noise": {
+          "bootstrap_resamples": 200,
+          "kendall_tau_vs_point_estimate": {
+            "n": 200,
+            "mean": 0.9393934506450248,
+            "q05": 0.9047368421052632,
+            "q50": 0.9368421052631579,
+            "q95": 0.9789473684210527
+          }
+        },
+        "per_strategy": [
+          {
+            "strategy": "MrNiceGuy",
+            "fields": 79,
+            "mean_rank_percentile": 0.5623869801084991,
+            "std_rank_percentile": 0.40235792504433454,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.22784810126582278
+          },
+          {
+            "strategy": "BadCop",
+            "fields": 81,
+            "mean_rank_percentile": 0.8342151675485009,
+            "std_rank_percentile": 0.276260518507249,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.037037037037037035
+          },
+          {
+            "strategy": "TitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.35081374321880643,
+            "std_rank_percentile": 0.18577335039946224,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.05063291139240506
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "fields": 80,
+            "mean_rank_percentile": 0.6625,
+            "std_rank_percentile": 0.26365150738605453,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0375
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "fields": 90,
+            "mean_rank_percentile": 0.28412698412698406,
+            "std_rank_percentile": 0.2664067138099439,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.26666666666666666
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "fields": 87,
+            "mean_rank_percentile": 0.6206896551724137,
+            "std_rank_percentile": 0.29842623114996963,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.04597701149425287
+          },
+          {
+            "strategy": "HardTitForTat",
+            "fields": 69,
+            "mean_rank_percentile": 0.660455486542443,
+            "std_rank_percentile": 0.2752766877548355,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.014492753623188406
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "fields": 78,
+            "mean_rank_percentile": 0.5128205128205128,
+            "std_rank_percentile": 0.27776100527661357,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0641025641025641
+          },
+          {
+            "strategy": "SoftMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.07956600361663653,
+            "std_rank_percentile": 0.1503407572573347,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.6962025316455697
+          },
+          {
+            "strategy": "HardMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.4267631103074141,
+            "std_rank_percentile": 0.2586590531058043,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.11392405063291139
+          },
+          {
+            "strategy": "Prober",
+            "fields": 84,
+            "mean_rank_percentile": 0.54421768707483,
+            "std_rank_percentile": 0.33026492772621374,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.14285714285714285
+          },
+          {
+            "strategy": "Appeaser",
+            "fields": 87,
+            "mean_rank_percentile": 0.5517241379310345,
+            "std_rank_percentile": 0.30337256215346775,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.08045977011494253
+          },
+          {
+            "strategy": "ImSoRandom",
+            "fields": 80,
+            "mean_rank_percentile": 0.5767857142857142,
+            "std_rank_percentile": 0.30676367790472303,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.025
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.18083182640144665,
+            "std_rank_percentile": 0.16812498081981134,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.2911392405063291
+          },
+          {
+            "strategy": "Joss",
+            "fields": 83,
+            "mean_rank_percentile": 0.7263339070567985,
+            "std_rank_percentile": 0.1884347536787083,
+            "min_rank_percentile": 0.2857142857142857,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "fields": 78,
+            "mean_rank_percentile": 0.4926739926739927,
+            "std_rank_percentile": 0.18953168191553352,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.01282051282051282
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "fields": 75,
+            "mean_rank_percentile": 0.3542857142857142,
+            "std_rank_percentile": 0.20251480167622113,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.05333333333333334
+          },
+          {
+            "strategy": "ZDExtort2",
+            "fields": 78,
+            "mean_rank_percentile": 0.8205128205128204,
+            "std_rank_percentile": 0.19999463288965125,
+            "min_rank_percentile": 0.2857142857142857,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "fields": 75,
+            "mean_rank_percentile": 0.1371428571428571,
+            "std_rank_percentile": 0.13887791339853855,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.7142857142857143,
+            "win_rate": 0.32
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "fields": 80,
+            "mean_rank_percentile": 0.6017857142857143,
+            "std_rank_percentile": 0.19781168895116966,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0125
+          }
+        ],
+        "full_pool_ranking": [
+          {
+            "strategy": "SoftMajority",
+            "mean_payoff": 2.5333947368421055
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "mean_payoff": 2.433842105263158
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "mean_payoff": 2.4116578947368423
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "mean_payoff": 2.4006315789473684
+          },
+          {
+            "strategy": "MrNiceGuy",
+            "mean_payoff": 2.3280526315789474
+          },
+          {
+            "strategy": "TitForTat",
+            "mean_payoff": 2.3006842105263154
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "mean_payoff": 2.2742105263157892
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "mean_payoff": 2.196421052631579
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "mean_payoff": 2.192473684210526
+          },
+          {
+            "strategy": "HardMajority",
+            "mean_payoff": 2.1861842105263154
+          },
+          {
+            "strategy": "Appeaser",
+            "mean_payoff": 2.185394736842105
+          },
+          {
+            "strategy": "Prober",
+            "mean_payoff": 2.1791842105263157
+          },
+          {
+            "strategy": "ImSoRandom",
+            "mean_payoff": 2.1489999999999996
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "mean_payoff": 2.1286842105263157
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "mean_payoff": 2.1005789473684207
+          },
+          {
+            "strategy": "Joss",
+            "mean_payoff": 2.068631578947368
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "mean_payoff": 2.0403157894736843
+          },
+          {
+            "strategy": "HardTitForTat",
+            "mean_payoff": 1.9923157894736838
+          },
+          {
+            "strategy": "ZDExtort2",
+            "mean_payoff": 1.956105263157895
+          },
+          {
+            "strategy": "BadCop",
+            "mean_payoff": 1.780447368421053
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "app_version": "1.5.0",
+      "config": {
+        "pool": [
+          "MrNiceGuy",
+          "BadCop",
+          "TitForTat",
+          "SuspiciousTitForTat",
+          "TitForTwoTats",
+          "TwoTitsForTat",
+          "HardTitForTat",
+          "WinStayLoseShift",
+          "SoftMajority",
+          "HardMajority",
+          "Prober",
+          "Appeaser",
+          "ImSoRandom",
+          "GenerousTitForTat",
+          "Joss",
+          "MemoryOnePlayer",
+          "ReactivePlayer",
+          "ZDExtort2",
+          "ZDGTFT2",
+          "ZDEqualizer"
+        ],
+        "field_size": 8,
+        "field_count": 200,
+        "field_pairs": 500,
+        "rounds_per_match": 100,
+        "repetitions": 20,
+        "execution_error_rate": 0.05,
+        "own_move_memory": "executed",
+        "bootstrap_resamples": 200,
+        "seed": 0
+      },
+      "results": {
+        "composition": {
+          "fields": 200,
+          "field_size": 8,
+          "kendall_tau_between_fields": {
+            "n": 500,
+            "mean": 0.3336,
+            "q05": -0.6666666666666666,
+            "q50": 0.3333333333333333,
+            "q95": 1.0
+          },
+          "pairwise_order_consistency": {
+            "n": 190,
+            "mean": 0.7351986857568756,
+            "q05": 0.5166295884315906,
+            "q50": 0.7320512820512821,
+            "q95": 0.964367816091954
+          },
+          "pairs_with_consistency_below_0.9": 166,
+          "pairs_evaluated": 190
+        },
+        "sampling_noise": {
+          "bootstrap_resamples": 200,
+          "kendall_tau_vs_point_estimate": {
+            "n": 200,
+            "mean": 0.8983012236873062,
+            "q05": 0.8421052631578947,
+            "q50": 0.9052631578947369,
+            "q95": 0.9473684210526315
+          }
+        },
+        "per_strategy": [
+          {
+            "strategy": "MrNiceGuy",
+            "fields": 79,
+            "mean_rank_percentile": 0.6202531645569619,
+            "std_rank_percentile": 0.4215127423525572,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.24050632911392406
+          },
+          {
+            "strategy": "BadCop",
+            "fields": 81,
+            "mean_rank_percentile": 0.689594356261023,
+            "std_rank_percentile": 0.3700763088945766,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.13580246913580246
+          },
+          {
+            "strategy": "TitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.3905967450271247,
+            "std_rank_percentile": 0.2029348866122745,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.05063291139240506
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "fields": 80,
+            "mean_rank_percentile": 0.5607142857142857,
+            "std_rank_percentile": 0.2708405284235258,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.075
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "fields": 90,
+            "mean_rank_percentile": 0.4301587301587302,
+            "std_rank_percentile": 0.3240156517904501,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.16666666666666666
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "fields": 87,
+            "mean_rank_percentile": 0.6174055829228242,
+            "std_rank_percentile": 0.3208994023068928,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.04597701149425287
+          },
+          {
+            "strategy": "HardTitForTat",
+            "fields": 69,
+            "mean_rank_percentile": 0.7039337474120082,
+            "std_rank_percentile": 0.31082114540434724,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.028985507246376812
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "fields": 78,
+            "mean_rank_percentile": 0.6959706959706958,
+            "std_rank_percentile": 0.2923756198213535,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.02564102564102564
+          },
+          {
+            "strategy": "SoftMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.07233273056057866,
+            "std_rank_percentile": 0.13988484344169053,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.5714285714285714,
+            "win_rate": 0.7468354430379747
+          },
+          {
+            "strategy": "HardMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.5262206148282097,
+            "std_rank_percentile": 0.30115964949824303,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.10126582278481013
+          },
+          {
+            "strategy": "Prober",
+            "fields": 84,
+            "mean_rank_percentile": 0.5238095238095238,
+            "std_rank_percentile": 0.32496791598629077,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.14285714285714285
+          },
+          {
+            "strategy": "Appeaser",
+            "fields": 87,
+            "mean_rank_percentile": 0.6781609195402298,
+            "std_rank_percentile": 0.3192314183745222,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.04597701149425287
+          },
+          {
+            "strategy": "ImSoRandom",
+            "fields": 80,
+            "mean_rank_percentile": 0.41071428571428575,
+            "std_rank_percentile": 0.3116570262978461,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.1625
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.3128390596745027,
+            "std_rank_percentile": 0.24803641094770643,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.13924050632911392
+          },
+          {
+            "strategy": "Joss",
+            "fields": 83,
+            "mean_rank_percentile": 0.5611015490533562,
+            "std_rank_percentile": 0.17848794266001253,
+            "min_rank_percentile": 0.14285714285714285,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "fields": 78,
+            "mean_rank_percentile": 0.4652014652014651,
+            "std_rank_percentile": 0.1933427578080095,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.01282051282051282
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "fields": 75,
+            "mean_rank_percentile": 0.2819047619047618,
+            "std_rank_percentile": 0.21504416041758775,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.14666666666666667
+          },
+          {
+            "strategy": "ZDExtort2",
+            "fields": 78,
+            "mean_rank_percentile": 0.6684981684981685,
+            "std_rank_percentile": 0.26823218163968426,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.02564102564102564
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "fields": 75,
+            "mean_rank_percentile": 0.2514285714285714,
+            "std_rank_percentile": 0.21360526885906567,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.18666666666666668
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "fields": 80,
+            "mean_rank_percentile": 0.5125,
+            "std_rank_percentile": 0.22553083639109156,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.0375
+          }
+        ],
+        "full_pool_ranking": [
+          {
+            "strategy": "SoftMajority",
+            "mean_payoff": 2.4209736842105265
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "mean_payoff": 2.267447368421053
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "mean_payoff": 2.2609210526315793
+          },
+          {
+            "strategy": "MrNiceGuy",
+            "mean_payoff": 2.2497894736842103
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "mean_payoff": 2.249368421052632
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "mean_payoff": 2.247947368421053
+          },
+          {
+            "strategy": "TitForTat",
+            "mean_payoff": 2.2057631578947365
+          },
+          {
+            "strategy": "ImSoRandom",
+            "mean_payoff": 2.1817105263157894
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "mean_payoff": 2.174342105263158
+          },
+          {
+            "strategy": "Prober",
+            "mean_payoff": 2.1523421052631577
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "mean_payoff": 2.1449473684210525
+          },
+          {
+            "strategy": "Joss",
+            "mean_payoff": 2.1411315789473684
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "mean_payoff": 2.1170526315789475
+          },
+          {
+            "strategy": "HardMajority",
+            "mean_payoff": 2.1168684210526316
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "mean_payoff": 2.1118684210526313
+          },
+          {
+            "strategy": "Appeaser",
+            "mean_payoff": 2.0976842105263156
+          },
+          {
+            "strategy": "ZDExtort2",
+            "mean_payoff": 2.0662368421052633
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "mean_payoff": 2.0263947368421054
+          },
+          {
+            "strategy": "HardTitForTat",
+            "mean_payoff": 1.9580263157894742
+          },
+          {
+            "strategy": "BadCop",
+            "mean_payoff": 1.9104736842105268
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": 1,
+      "app_version": "1.5.0",
+      "config": {
+        "pool": [
+          "MrNiceGuy",
+          "BadCop",
+          "TitForTat",
+          "SuspiciousTitForTat",
+          "TitForTwoTats",
+          "TwoTitsForTat",
+          "HardTitForTat",
+          "WinStayLoseShift",
+          "SoftMajority",
+          "HardMajority",
+          "Prober",
+          "Appeaser",
+          "ImSoRandom",
+          "GenerousTitForTat",
+          "Joss",
+          "MemoryOnePlayer",
+          "ReactivePlayer",
+          "ZDExtort2",
+          "ZDGTFT2",
+          "ZDEqualizer"
+        ],
+        "field_size": 8,
+        "field_count": 200,
+        "field_pairs": 500,
+        "rounds_per_match": 100,
+        "repetitions": 20,
+        "execution_error_rate": 0.1,
+        "own_move_memory": "executed",
+        "bootstrap_resamples": 200,
+        "seed": 0
+      },
+      "results": {
+        "composition": {
+          "fields": 200,
+          "field_size": 8,
+          "kendall_tau_between_fields": {
+            "n": 500,
+            "mean": 0.26439999999999997,
+            "q05": -0.6666666666666666,
+            "q50": 0.3333333333333333,
+            "q95": 1.0
+          },
+          "pairwise_order_consistency": {
+            "n": 190,
+            "mean": 0.7115676551591901,
+            "q05": 0.5357142857142857,
+            "q50": 0.7,
+            "q95": 0.9623219373219374
+          },
+          "pairs_with_consistency_below_0.9": 175,
+          "pairs_evaluated": 190
+        },
+        "sampling_noise": {
+          "bootstrap_resamples": 200,
+          "kendall_tau_vs_point_estimate": {
+            "n": 200,
+            "mean": 0.8305263157894737,
+            "q05": 0.7468421052631579,
+            "q50": 0.8315789473684211,
+            "q95": 0.9057894736842104
+          }
+        },
+        "per_strategy": [
+          {
+            "strategy": "MrNiceGuy",
+            "fields": 79,
+            "mean_rank_percentile": 0.7486437613019892,
+            "std_rank_percentile": 0.3832013714404479,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.17721518987341772
+          },
+          {
+            "strategy": "BadCop",
+            "fields": 81,
+            "mean_rank_percentile": 0.455026455026455,
+            "std_rank_percentile": 0.417017153338371,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.3333333333333333
+          },
+          {
+            "strategy": "TitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.3508137432188064,
+            "std_rank_percentile": 0.2004869663874893,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.05063291139240506
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "fields": 80,
+            "mean_rank_percentile": 0.6375,
+            "std_rank_percentile": 0.27380887681082977,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.05
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "fields": 90,
+            "mean_rank_percentile": 0.5968253968253967,
+            "std_rank_percentile": 0.3254703749630433,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.1111111111111111
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "fields": 87,
+            "mean_rank_percentile": 0.5303776683087027,
+            "std_rank_percentile": 0.3340887845526704,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.06896551724137931
+          },
+          {
+            "strategy": "HardTitForTat",
+            "fields": 69,
+            "mean_rank_percentile": 0.525879917184265,
+            "std_rank_percentile": 0.3692504647554112,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.15942028985507245
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "fields": 78,
+            "mean_rank_percentile": 0.7747252747252746,
+            "std_rank_percentile": 0.254235940687017,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.02564102564102564
+          },
+          {
+            "strategy": "SoftMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.1952983725135624,
+            "std_rank_percentile": 0.22636504626815332,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.4430379746835443
+          },
+          {
+            "strategy": "HardMajority",
+            "fields": 79,
+            "mean_rank_percentile": 0.5189873417721521,
+            "std_rank_percentile": 0.2738751591231755,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.0379746835443038
+          },
+          {
+            "strategy": "Prober",
+            "fields": 84,
+            "mean_rank_percentile": 0.45748299319727903,
+            "std_rank_percentile": 0.3341436423376269,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.21428571428571427
+          },
+          {
+            "strategy": "Appeaser",
+            "fields": 87,
+            "mean_rank_percentile": 0.7536945812807881,
+            "std_rank_percentile": 0.2754218866698397,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.011494252873563218
+          },
+          {
+            "strategy": "ImSoRandom",
+            "fields": 80,
+            "mean_rank_percentile": 0.5160714285714285,
+            "std_rank_percentile": 0.2879322394067672,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.075
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "fields": 79,
+            "mean_rank_percentile": 0.3905967450271247,
+            "std_rank_percentile": 0.2608620535531762,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.13924050632911392
+          },
+          {
+            "strategy": "Joss",
+            "fields": 83,
+            "mean_rank_percentile": 0.3373493975903614,
+            "std_rank_percentile": 0.216799158708302,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.10843373493975904
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "fields": 78,
+            "mean_rank_percentile": 0.3937728937728937,
+            "std_rank_percentile": 0.20356053236811217,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.05128205128205128
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "fields": 75,
+            "mean_rank_percentile": 0.38285714285714284,
+            "std_rank_percentile": 0.2492546712831328,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.09333333333333334
+          },
+          {
+            "strategy": "ZDExtort2",
+            "fields": 78,
+            "mean_rank_percentile": 0.6575091575091574,
+            "std_rank_percentile": 0.22100543712544185,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.01282051282051282
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "fields": 75,
+            "mean_rank_percentile": 0.44952380952380955,
+            "std_rank_percentile": 0.28350894917628006,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 1.0,
+            "win_rate": 0.12
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "fields": 80,
+            "mean_rank_percentile": 0.2928571428571428,
+            "std_rank_percentile": 0.23462953865224057,
+            "min_rank_percentile": 0.0,
+            "max_rank_percentile": 0.8571428571428571,
+            "win_rate": 0.225
+          }
+        ],
+        "full_pool_ranking": [
+          {
+            "strategy": "SoftMajority",
+            "mean_payoff": 2.305315789473684
+          },
+          {
+            "strategy": "GenerousTitForTat",
+            "mean_payoff": 2.2285526315789475
+          },
+          {
+            "strategy": "TitForTat",
+            "mean_payoff": 2.2189473684210523
+          },
+          {
+            "strategy": "ZDGTFT2",
+            "mean_payoff": 2.217947368421053
+          },
+          {
+            "strategy": "ReactivePlayer",
+            "mean_payoff": 2.2152631578947366
+          },
+          {
+            "strategy": "MemoryOnePlayer",
+            "mean_payoff": 2.207078947368421
+          },
+          {
+            "strategy": "Joss",
+            "mean_payoff": 2.205236842105263
+          },
+          {
+            "strategy": "ZDEqualizer",
+            "mean_payoff": 2.2004210526315795
+          },
+          {
+            "strategy": "Prober",
+            "mean_payoff": 2.1971578947368418
+          },
+          {
+            "strategy": "TitForTwoTats",
+            "mean_payoff": 2.195763157894737
+          },
+          {
+            "strategy": "ImSoRandom",
+            "mean_payoff": 2.178289473684211
+          },
+          {
+            "strategy": "MrNiceGuy",
+            "mean_payoff": 2.1581315789473683
+          },
+          {
+            "strategy": "HardMajority",
+            "mean_payoff": 2.140131578947368
+          },
+          {
+            "strategy": "SuspiciousTitForTat",
+            "mean_payoff": 2.116710526315789
+          },
+          {
+            "strategy": "Appeaser",
+            "mean_payoff": 2.109473684210526
+          },
+          {
+            "strategy": "ZDExtort2",
+            "mean_payoff": 2.1019210526315786
+          },
+          {
+            "strategy": "TwoTitsForTat",
+            "mean_payoff": 2.096263157894736
+          },
+          {
+            "strategy": "WinStayLoseShift",
+            "mean_payoff": 2.095236842105263
+          },
+          {
+            "strategy": "HardTitForTat",
+            "mean_payoff": 2.0615526315789476
+          },
+          {
+            "strategy": "BadCop",
+            "mean_payoff": 2.051157894736842
+          }
+        ]
+      }
+    }
+  ]
+}

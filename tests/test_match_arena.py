@@ -33,7 +33,7 @@ class MatchArenaTests(unittest.TestCase):
         ]
 
     def test_frames_preserve_moves_scores_and_execution_errors(self):
-        frames = build_arena_frames(self.rows, "TitForTat", "Gradual")
+        frames = build_arena_frames(self.rows, "TitForTat", "ExtendingGradual")
         self.assertEqual(len(frames), 2)
         self.assertEqual(frames[0]["outcome"], "Mutual cooperation")
         self.assertEqual(frames[1]["outcome"], "The selected strategy exploited its opponent")
@@ -55,7 +55,7 @@ class MatchArenaTests(unittest.TestCase):
             build_arena_frames(invalid, "A", "B")
 
     def test_slider_and_component_render_from_stored_frames(self):
-        frames = build_arena_frames(self.rows, "TitForTat", "Gradual")
+        frames = build_arena_frames(self.rows, "TitForTat", "ExtendingGradual")
         maximum, marks, value = configure_match_arena(frames)
         self.assertEqual((maximum, value), (2, 1))
         self.assertEqual(marks, {1: "1", 2: "2"})
@@ -63,7 +63,7 @@ class MatchArenaTests(unittest.TestCase):
         component = render_match_arena(frames, 2)
         rendered = str(component)
         self.assertIn("TitForTat", rendered)
-        self.assertIn("Gradual", rendered)
+        self.assertIn("ExtendingGradual", rendered)
         self.assertIn("execution flipped", rendered)
         self.assertIn("8 total", rendered)
 

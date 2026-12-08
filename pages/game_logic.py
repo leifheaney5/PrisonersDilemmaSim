@@ -58,12 +58,28 @@ def payoff(move_1: Move, move_2: Move) -> tuple[int, int]:
 
 
 class Strategy:
+    # True if the strategy remembers its own previous move. Under execution noise
+    # such a strategy can remember the move it intended or the move actually played.
+    TRACKS_OWN_MOVE = False
+    # True if observe_executed() replaces that memory with the executed move.
+    OBSERVES_EXECUTED = False
+
     def __init__(self, name: str, rng: Optional[random.Random] = None):
         self.name = name
         self.rng = rng if rng is not None else random.Random()
 
     def set_rng(self, rng: random.Random) -> None:
         self.rng = rng
+
+    def observe_executed(self, move: Move) -> None:
+        """Receive the move actually played after execution noise.
+
+        Only strategies with OBSERVES_EXECUTED use it, and only when the batch
+        simulator runs with own_move_memory="executed".
+        """
+
+        if self.OBSERVES_EXECUTED:
+            self.last_move = move  # type: ignore[attr-defined]
 
     def play(self, opponent_history: list[Move]) -> Move:
         raise NotImplementedError
@@ -208,6 +224,9 @@ class WinStayLoseShift(Strategy):
     Repeats the previous move if the previous outcome was "good" (R=3 or T=5),
     otherwise switches (P=1 or S=0). Starts with cooperate.
     """
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -272,7 +291,7 @@ class HardMajority(Strategy):
         return "cooperate" if cooperations > defections else "defect"
 
 
-class Gradual(Strategy):
+class ExtendingGradual(Strategy):
     """
     Punishes each new defection increasingly, then makes two calming cooperations.
 
@@ -356,7 +375,7 @@ class EntropyBroker(Strategy):
         return "cooperate" if window.count("cooperate") >= window.count("defect") else "defect"
 
 
-class ForgetfulGrudger(Strategy):
+class RearmingGrudger(Strategy):
     """Punishes a defection for ten decisions, then returns to cooperation."""
 
     def __init__(self, name: str, punishment_length: int = 10):
@@ -375,8 +394,14 @@ class ForgetfulGrudger(Strategy):
         return "cooperate"
 
 
-class StochasticPavlov(Strategy):
-    """Win-Stay, Lose-Shift with a five percent decision-flip probability."""
+class FlippingPavlov(Strategy):
+    """Win-Stay, Lose-Shift with a five percent decision-flip probability.
+
+    The flip also applies to the opening move, unlike Axelrod-Python's StochasticWSLS.
+    """
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(self, name: str, flip_probability: float = 0.05):
         super().__init__(name)
@@ -399,6 +424,9 @@ class StochasticPavlov(Strategy):
 
 class Appeaser(Strategy):
     """Repeats its action after cooperation and switches after defection."""
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -432,6 +460,9 @@ class Forgiver(Strategy):
 
 class MemoryOnePlayer(Strategy):
     """Configurable stochastic policy conditioned on the previous round outcome."""
+    TRACKS_OWN_MOVE = True
+    OBSERVES_EXECUTED = True
+
 
     def __init__(
         self,
@@ -477,8 +508,8 @@ class ZDExtort2(MemoryOnePlayer):
         super().__init__(name, (8 / 9, 1 / 2, 1 / 3, 0), 1.0)
 
 
-class ZDGenerous2(MemoryOnePlayer):
-    """A generous zero-determinant memory-one policy for the classic matrix."""
+class ZDGTFT2(MemoryOnePlayer):
+    """ZDGTFT-2 (Stewart and Plotkin, 2012): generous zero-determinant memory-one policy."""
 
     def __init__(self, name: str):
         super().__init__(name, (1.0, 1 / 8, 1.0, 1 / 4), 1.0)
@@ -491,7 +522,7 @@ class ZDEqualizer(MemoryOnePlayer):
         super().__init__(name, (0.75, 0.25, 0.50, 0.25), 1.0)
 
 
-class Handshake(Strategy):
+class HandshakeCDCC(Strategy):
     """Recognizes a C-D-C-C opening and otherwise switches to defection."""
 
     pattern: tuple[Move, ...] = ("cooperate", "defect", "cooperate", "cooperate")
@@ -507,6 +538,8 @@ class Handshake(Strategy):
 
 class AdaptiveBestResponse(Strategy):
     """Learns conditional cooperation rates and chooses the higher expected payoff."""
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -530,6 +563,8 @@ class AdaptiveBestResponse(Strategy):
 
 class HedgeMetaStrategy(Strategy):
     """Combines four simple experts using deterministic multiplicative weights."""
+    TRACKS_OWN_MOVE = True
+
 
     experts = ("nice", "defect", "tft", "pavlov")
 
@@ -613,8 +648,8 @@ class Prober(Strategy):
     """
     Prober / Tester.
 
-    Probes early with a fixed sequence, then:
-    - if the opponent retaliates at least once, switch to TFT
+    Probes early with a fixed sequence (D, C, C), then:
+    - if the opponent defected in round 2 or 3 (retaliation), switch to TFT
     - otherwise exploit by always defecting
     """
 
@@ -631,7 +666,9 @@ class Prober(Strategy):
             return "cooperate"
 
         if self.mode is None:
-            self.mode = "tft" if ("defect" in opponent_history) else "exploit"
+            # Retaliation can only show in rounds 2 and 3. The opponent's round 1
+            # move is made at the same time as our first probe, so it is not a reply.
+            self.mode = "tft" if ("defect" in opponent_history[1:3]) else "exploit"
 
         if self.mode == "tft":
             return "cooperate" if not opponent_history else opponent_history[-1]
@@ -1056,6 +1093,8 @@ class KeepingPeace(Strategy):
     Note: without knowing the opponent's next move, "perfect tying" isn't possible;
     this is a simple, stable approximation.
     """
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -1166,6 +1205,8 @@ class ParkBus(Strategy):
     """
     "Park the bus": defects until it gets ahead on cumulative points, then cooperates forever.
     """
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -1196,6 +1237,8 @@ class Illuminati(Strategy):
 
     Goal: be robust vs defectors, stable vs reciprocators, and opportunistic vs naive cooperators.
     """
+    TRACKS_OWN_MOVE = True
+
 
     def __init__(self, name: str):
         super().__init__(name)
@@ -1258,20 +1301,20 @@ def make_strategy_factories() -> list[Callable[[], Strategy]]:
         lambda: HardTitForTat("HardTitForTat"),
         lambda: SoftMajority("SoftMajority"),
         lambda: HardMajority("HardMajority"),
-        lambda: Gradual("Gradual"),
+        lambda: ExtendingGradual("ExtendingGradual"),
         lambda: DebtCollector("DebtCollector"),
         lambda: PatternHunter("PatternHunter"),
         lambda: EntropyBroker("EntropyBroker"),
-        lambda: ForgetfulGrudger("ForgetfulGrudger"),
-        lambda: StochasticPavlov("StochasticPavlov"),
+        lambda: RearmingGrudger("RearmingGrudger"),
+        lambda: FlippingPavlov("FlippingPavlov"),
         lambda: Appeaser("Appeaser"),
         lambda: Forgiver("Forgiver"),
         lambda: ReactivePlayer("ReactivePlayer"),
         lambda: MemoryOnePlayer("MemoryOnePlayer"),
         lambda: ZDExtort2("ZDExtort2"),
-        lambda: ZDGenerous2("ZDGenerous2"),
+        lambda: ZDGTFT2("ZDGTFT2"),
         lambda: ZDEqualizer("ZDEqualizer"),
-        lambda: Handshake("Handshake"),
+        lambda: HandshakeCDCC("HandshakeCDCC"),
         lambda: AdaptiveBestResponse("AdaptiveBestResponse"),
         lambda: HedgeMetaStrategy("HedgeMetaStrategy"),
         lambda: SuspiciousTitForTat("SuspiciousTitForTat"),
@@ -1325,9 +1368,16 @@ def simulate_tournament(
     horizon_known: bool = True,
     include_self_play: bool = False,
     execution_error_rate: float = 0.0,
+    own_move_memory: str = "intended",
 ) -> pd.DataFrame:
     """
     Round-level tournament simulation.
+
+    own_move_memory controls what a strategy that remembers its own previous move
+    remembers when execution noise flips a move. "intended" (the default) keeps the
+    move it chose. "executed" gives it the move actually played, which is how
+    Axelrod-Python handles noise. "executed" raises an error for the few
+    strategies that remember their own move but do not support it.
 
     One row per round played with:
     - repetition, round
@@ -1344,6 +1394,9 @@ def simulate_tournament(
     if not math.isfinite(execution_error_rate) or not 0.0 <= execution_error_rate <= 1.0:
         raise ValueError("execution_error_rate must be between 0 and 1")
 
+    if own_move_memory not in ("intended", "executed"):
+        raise ValueError("own_move_memory must be 'intended' or 'executed'")
+
     rng = random.Random(seed)
 
     factories = make_strategy_factories()
@@ -1358,6 +1411,14 @@ def simulate_tournament(
         if unknown:
             raise ValueError(f"Unknown strategy name(s): {', '.join(repr(name) for name in unknown)}")
         factories = [factory_by_name[name] for name in requested]
+    if own_move_memory == "executed":
+        unsupported = [
+            f().name for f in factories if f().TRACKS_OWN_MOVE and not f().OBSERVES_EXECUTED
+        ]
+        if unsupported:
+            raise ValueError(
+                "own_move_memory='executed' is not supported for: " + ", ".join(sorted(unsupported))
+            )
     rows: list[dict] = []
 
     def _maybe_set_total_rounds(s: Strategy) -> None:
@@ -1394,6 +1455,9 @@ def simulate_tournament(
                             m2 = "defect" if m2 == "cooperate" else "cooperate"
                     history1.append(m1)
                     history2.append(m2)
+                    if own_move_memory == "executed":
+                        s1.observe_executed(m1)
+                        s2.observe_executed(m2)
 
                     p1, p2 = payoff(m1, m2)
 
@@ -1492,17 +1556,17 @@ def _init_strategy_state(name: str, custom_config: Optional[dict] = None) -> dic
         return {"last_move": "cooperate"}
     if name == "Prober":
         return {"turn": 0, "mode": None}
-    if name == "Gradual":
+    if name == "ExtendingGradual":
         return {"seen": 0, "opp_defections": 0, "retaliate_left": 0, "calm_left": 0}
     if name == "DebtCollector":
         return {"seen": 0, "debt": 0}
-    if name == "ForgetfulGrudger":
+    if name == "RearmingGrudger":
         return {"seen": 0, "punish_left": 0}
-    if name in {"StochasticPavlov", "Appeaser"}:
+    if name in {"FlippingPavlov", "Appeaser"}:
         return {"last_move": "cooperate"}
     if name == "Forgiver":
         return {"seen": 0, "reconcile_next": False}
-    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGenerous2", "ZDEqualizer"}:
+    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGTFT2", "ZDEqualizer"}:
         return {"last_move": None}
     if name == "AdaptiveBestResponse":
         return {
@@ -1674,7 +1738,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         defections = opponent_history.count("defect")
         move = "cooperate" if cooperations > defections else "defect"
         return move, state, rng_state
-    if name == "Gradual":
+    if name == "ExtendingGradual":
         seen = int(state.get("seen", 0))
         opp_defections = int(state.get("opp_defections", 0))
         retaliate_left = int(state.get("retaliate_left", 0))
@@ -1730,7 +1794,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
             switches = sum(left != right for left, right in zip(window, window[1:]))
             move = "defect" if switches >= len(window) - 2 else ("cooperate" if window.count("cooperate") >= window.count("defect") else "defect")
         return move, state, rng_state
-    if name == "ForgetfulGrudger":
+    if name == "RearmingGrudger":
         seen = int(state.get("seen", 0))
         punish_left = int(state.get("punish_left", 0))
         if "defect" in opponent_history[seen:]:
@@ -1742,7 +1806,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         else:
             move = "cooperate"
         return move, {**state, "seen": seen, "punish_left": punish_left}, rng_state
-    if name == "StochasticPavlov":
+    if name == "FlippingPavlov":
         last_move = state.get("last_move", "cooperate")
         if last_move not in ("cooperate", "defect"):
             last_move = "cooperate"
@@ -1778,12 +1842,12 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         else:
             move = "cooperate"
         return move, {**state, "seen": seen, "reconcile_next": reconcile_next}, rng_state
-    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGenerous2", "ZDEqualizer"}:
+    if name in {"ReactivePlayer", "MemoryOnePlayer", "ZDExtort2", "ZDGTFT2", "ZDEqualizer"}:
         settings = {
             "ReactivePlayer": ((0.9, 0.2, 0.9, 0.2), 1.0),
             "MemoryOnePlayer": ((0.9, 0.2, 0.8, 0.1), 1.0),
             "ZDExtort2": ((8 / 9, 1 / 2, 1 / 3, 0), 1.0),
-            "ZDGenerous2": ((1.0, 1 / 8, 1.0, 1 / 4), 1.0),
+            "ZDGTFT2": ((1.0, 1 / 8, 1.0, 1 / 4), 1.0),
             "ZDEqualizer": ((0.75, 0.25, 0.50, 0.25), 1.0),
         }
         probabilities, opening = settings[name]
@@ -1801,7 +1865,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         sample, rng_state = _lcg_float01(rng_state)
         move = "cooperate" if sample < probability else "defect"
         return move, {**state, "last_move": move}, rng_state
-    if name == "Handshake":
+    if name == "HandshakeCDCC":
         pattern: tuple[Move, ...] = ("cooperate", "defect", "cooperate", "cooperate")
         turn = len(opponent_history)
         if turn < len(pattern):
@@ -1887,7 +1951,7 @@ def play_strategy(name: str, opponent_history: list[Move], state: dict, rng_stat
         if turn in (2, 3):
             return "cooperate", state, rng_state
         if mode not in ("tft", "exploit"):
-            mode = "tft" if ("defect" in opponent_history) else "exploit"
+            mode = "tft" if ("defect" in opponent_history[1:3]) else "exploit"
             state = {**state, "mode": mode}
         if mode == "tft":
             return ("cooperate" if not opponent_history else opponent_history[-1]), state, rng_state

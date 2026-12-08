@@ -2373,7 +2373,7 @@ def experiment_page() -> html.Div:
                                                         dcc.Dropdown(
                                                             id="evolution-strategies",
                                                             options=[{"label": name, "value": name} for name in names],
-                                                            value=["TitForTat", "Gradual", "BadCop", "MrNiceGuy"],
+                                                            value=["TitForTat", "ExtendingGradual", "BadCop", "MrNiceGuy"],
                                                             multi=True,
                                                         ),
                                                     ],
@@ -2410,7 +2410,7 @@ def experiment_page() -> html.Div:
                                                             {"name": "Strategy", "id": "strategy", "editable": False},
                                                             {"name": "Starting share", "id": "share", "type": "numeric", "editable": True},
                                                         ],
-                                                        data=[{"strategy": name, "share": 0.25} for name in ["TitForTat", "Gradual", "BadCop", "MrNiceGuy"]],
+                                                        data=[{"strategy": name, "share": 0.25} for name in ["TitForTat", "ExtendingGradual", "BadCop", "MrNiceGuy"]],
                                                         editable=True,
                                                         style_table={"overflowX": "auto"},
                                                         style_cell={"fontFamily": "system-ui", "fontSize": 13, "padding": "7px"},

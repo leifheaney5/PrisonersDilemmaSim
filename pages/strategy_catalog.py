@@ -7,6 +7,13 @@ strategy metadata without importing the web application.
 from __future__ import annotations
 
 STRATEGY_ALIASES: dict[str, str] = {
+    # Renamed because these differ from the published strategies that share the
+    # old names (see docs/strategy-validation.md). Old names keep working.
+    "Gradual": "ExtendingGradual",
+    "ForgetfulGrudger": "RearmingGrudger",
+    "Handshake": "HandshakeCDCC",
+    "StochasticPavlov": "FlippingPavlov",
+    "ZDGenerous2": "ZDGTFT2",
     "ThePushover": "Pushover",
     "TheThief": "Thief",
     "ParrotPicker": "Parrot",
@@ -123,10 +130,10 @@ STRATEGY_PROFILES: dict[str, dict[str, str]] = {
         "origin": "Classic majority-based Iterated Prisoner’s Dilemma strategy.",
         "notes": "Defects on opening and tied histories, making it the less trusting majority variant.",
     },
-    "Gradual": {
+    "ExtendingGradual": {
         "description": "Answers repeated defections with increasingly long punishments, followed by two cooperative moves.",
-        "origin": "Classic Gradual strategy associated with IPD tournament research.",
-        "notes": "Combines proportional punishment with an explicit attempt to restore cooperation.",
+        "origin": "Project variant of Gradual (Beaufils, Delahaye and Mathieu). Defections made during punishment or calming add to the outstanding punishment instead of being ignored, so it matches neither Axelrod-Python's Gradual nor OriginalGradual.",
+        "notes": "Combines proportional punishment with an explicit attempt to restore cooperation. Do not compare its results to published Gradual results.",
     },
     "DebtCollector": {
         "description": "Maintains a trust ledger: defections add two debt tokens, cooperation repays one, and outstanding debt triggers retaliation.",
@@ -263,14 +270,14 @@ STRATEGY_PROFILES: dict[str, dict[str, str]] = {
         "origin": "Project-defined hidden strategy.",
         "notes": "This strategy’s logic is intentionally not disclosed in the UI.",
     },
-    "ForgetfulGrudger": {
+    "RearmingGrudger": {
         "description": "Punishes an opponent defection for ten decisions, then returns to cooperation.",
-        "origin": "Finite-memory variant of the common grudger strategy.",
+        "origin": "Project variant of the forgetful grudger. Every new opponent defection restarts the ten-decision punishment, including during punishment. Axelrod-Python's ForgetfulGrudger does not restart.",
         "notes": "Unlike Grim Trigger, an old defection eventually leaves its active memory.",
     },
-    "StochasticPavlov": {
+    "FlippingPavlov": {
         "description": "Uses Win-Stay, Lose-Shift, then flips five percent of its decisions.",
-        "origin": "Stochastic variant of Pavlov / Win-Stay, Lose-Shift.",
+        "origin": "Project variant of stochastic Win-Stay, Lose-Shift. It also flips its opening move, so it opens with defection 5% of the time. Axelrod-Python's StochasticWSLS always opens with cooperation. Otherwise the two match in distribution.",
         "notes": "Tests whether outcome-based adaptation remains stable with decision noise.",
     },
     "Appeaser": {
@@ -298,9 +305,9 @@ STRATEGY_PROFILES: dict[str, dict[str, str]] = {
         "origin": "Advanced research strategy based on zero-determinant IPD policies.",
         "notes": "Its theoretical payoff relationship is a long-run property and may be less visible in short or noisy matches.",
     },
-    "ZDGenerous2": {
+    "ZDGTFT2": {
         "description": "Uses a generous zero-determinant memory-one probability vector.",
-        "origin": "Advanced research strategy based on generous zero-determinant policies.",
+        "origin": "The generous zero-determinant strategy ZDGTFT-2 of Stewart and Plotkin (2012), with probability vector (1, 1/8, 1, 1/4). Matches Axelrod-Python's ZDGTFT2. It is not Axelrod-Python's ZDGen2, which is a different strategy.",
         "notes": "Designed for research comparisons with extortionate and ordinary memory-one strategies.",
     },
     "ZDEqualizer": {
@@ -308,9 +315,9 @@ STRATEGY_PROFILES: dict[str, dict[str, str]] = {
         "origin": "Advanced research strategy in the zero-determinant family.",
         "notes": "The profile exposes a fixed preset for finite and noisy tournament experiments.",
     },
-    "Handshake": {
+    "HandshakeCDCC": {
         "description": "Emits C-D-C-C, cooperates with recognized copies, and defects otherwise.",
-        "origin": "Recognition strategy using only legal IPD actions.",
+        "origin": "Project recognition strategy with a four-move C-D-C-C opening. Not the same as Axelrod-Python's Handshake, which opens C-D.",
         "notes": "Most informative when self-play or population evolution is enabled.",
     },
     "AdaptiveBestResponse": {
@@ -345,7 +352,7 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "HardTitForTat",
         "SoftMajority",
         "HardMajority",
-        "Gradual",
+        "ExtendingGradual",
         "DebtCollector",
         "PatternHunter",
         "EntropyBroker",
@@ -367,10 +374,10 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "Shootout",
         "Illuminati",
         "PastTrauma",
-        "ForgetfulGrudger",
+        "RearmingGrudger",
         "Appeaser",
         "Forgiver",
-        "Handshake",
+        "HandshakeCDCC",
         "AdaptiveBestResponse",
         "HedgeMetaStrategy",
     }
@@ -393,11 +400,11 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "RandomStranger",
         "MarkedMan",
         "Lottery",
-        "StochasticPavlov",
+        "FlippingPavlov",
         "ReactivePlayer",
         "MemoryOnePlayer",
         "ZDExtort2",
-        "ZDGenerous2",
+        "ZDGTFT2",
         "ZDEqualizer",
     }
 
@@ -435,13 +442,13 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "Thief",
         "OneStepBehind",
         "Parrot",
-        "StochasticPavlov",
+        "FlippingPavlov",
         "Appeaser",
         "Forgiver",
         "ReactivePlayer",
         "MemoryOnePlayer",
         "ZDExtort2",
-        "ZDGenerous2",
+        "ZDGTFT2",
         "ZDEqualizer",
     }:
         memory = 1
@@ -462,15 +469,15 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "PatternHunter",
     }:
         memory = "full history"
-    elif nm == "Handshake":
+    elif nm == "HandshakeCDCC":
         memory = 4
-    elif nm in {"Gradual", "DebtCollector", "EntropyBroker", "KeepingPeace", "ParkBus", "Illuminati", "ForgetfulGrudger", "AdaptiveBestResponse", "HedgeMetaStrategy"}:
+    elif nm in {"ExtendingGradual", "DebtCollector", "EntropyBroker", "KeepingPeace", "ParkBus", "Illuminati", "RearmingGrudger", "AdaptiveBestResponse", "HedgeMetaStrategy"}:
         memory = "stateful"
     else:
         memory = "unknown"
 
     # Primary tendency (very rough)
-    primary_coop = nm in {"MrNiceGuy", "TitForTat", "WinStayLoseShift", "TitForTwoTats", "TwoTitsForTat", "HardTitForTat", "SoftMajority", "Gradual", "GenerousTitForTat", "Pushover", "KeepingPeace", "ForgetfulGrudger", "Forgiver", "ZDGenerous2"}
+    primary_coop = nm in {"MrNiceGuy", "TitForTat", "WinStayLoseShift", "TitForTwoTats", "TwoTitsForTat", "HardTitForTat", "SoftMajority", "ExtendingGradual", "GenerousTitForTat", "Pushover", "KeepingPeace", "RearmingGrudger", "Forgiver", "ZDGTFT2"}
     primary_defect = nm in {"BadCop", "HardMajority", "CalculatedDefector", "HoldingAGrudge", "Thief", "OneStepBehind", "DefectiveDeputy", "BadDivorce", "ParkBus"}
 
     # Uses turn counter / schedule
@@ -501,7 +508,7 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "HardTitForTat",
         "SoftMajority",
         "HardMajority",
-        "Gradual",
+        "ExtendingGradual",
         "WinStayLoseShift",
         "Joss",
         "Prober",
@@ -519,16 +526,16 @@ def strategy_scorecard(name: str) -> dict[str, object]:
         "DebtCollector",
         "PatternHunter",
         "EntropyBroker",
-        "ForgetfulGrudger",
-        "StochasticPavlov",
+        "RearmingGrudger",
+        "FlippingPavlov",
         "Appeaser",
         "Forgiver",
         "ReactivePlayer",
         "MemoryOnePlayer",
         "ZDExtort2",
-        "ZDGenerous2",
+        "ZDGTFT2",
         "ZDEqualizer",
-        "Handshake",
+        "HandshakeCDCC",
         "AdaptiveBestResponse",
         "HedgeMetaStrategy",
     }
