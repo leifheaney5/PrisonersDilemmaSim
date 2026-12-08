@@ -33,7 +33,7 @@ from disjoint halves of the repetitions (10 of 20 each, so it overstates samplin
 | 5% | 0.68 to 0.73 |
 | 10% | 0.60 to 0.63 |
 
-Between-field agreement is below the matched baseline at every noise level, by about 0.33 to 0.39.
+Between-field agreement is below the matched baseline at every noise level, by 0.29 to 0.42 across seeds and noise levels.
 The field changes the ranking beyond sampling noise, but by less than the whole-pool bootstrap alone
 suggests. Noise lowers agreement within a field too. The seed changes tau by 0.07 to 0.09 at each
 noise level.

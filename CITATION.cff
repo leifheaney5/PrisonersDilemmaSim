@@ -6,5 +6,6 @@ authors:
   - family-names: Heaney
     given-names: Leif
     email: leif@leifheaney.com
+license: MIT
 repository-code: "https://github.com/leifheaney5/PrisonersDilemmaSim"
 abstract: "Iterated prisoner's dilemma simulator with a rank stability study of tournament rankings under opponent field, execution noise, match length and payoff matrix."
