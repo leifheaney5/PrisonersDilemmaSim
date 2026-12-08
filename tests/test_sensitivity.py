@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from research.rank_stability import StabilityConfig, payoff_tensor
-from research.sensitivity import drop_one, field_size_sweep
+from research.sensitivity import drop_one, field_size_sweep, matched_split_baseline
 
 POOL = (
     "TitForTat",
@@ -58,6 +58,16 @@ class SensitivityTests(unittest.TestCase):
         row = field_size_sweep(self.tensor, self.config, sizes=(5,))[0]
         for key in ("tau_between_fields_mean", "bootstrap_tau_mean", "winner", "top3", "pairs_evaluated"):
             self.assertIn(key, row)
+
+    def test_matched_split_baseline_is_a_correlation_between_minus_one_and_one(self):
+        result = matched_split_baseline(self.tensor, self.config)
+        self.assertGreater(result["n"], 0)
+        self.assertGreaterEqual(result["q05"], -1.0)
+        self.assertLessEqual(result["q95"], 1.0)
+
+    def test_matched_split_baseline_needs_enough_repetitions(self):
+        with self.assertRaises(ValueError):
+            matched_split_baseline(self.tensor[:3], self.config)
 
 
 if __name__ == "__main__":

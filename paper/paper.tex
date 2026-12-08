@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{setspace}
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.07}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{\bfseries How Stable Are Iterated Prisoner's Dilemma Tournament Rankings?\\[0.2em]
+\large Opponent Field, Execution Noise and Sampling in a 20-Strategy Pool}
+\author{Leif Heaney}
+\date{December 2026\\[0.3em]\small Preprint draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Tournament rankings of iterated prisoner's dilemma (IPD) strategies are routinely read as statements about the strategies themselves. They are also a function of the field of opponents, of execution noise, and of finite sampling. We measure how much each matters in a pool of 20 strategies whose implementations were checked against Axelrod-Python. Rankings produced by two different random fields of eight opponents agree only moderately (Kendall $\tau_b$ 0.48--0.57 without noise), and agreement falls as execution noise rises (0.18--0.26 at a 10\% error rate). Ranking the same field twice from disjoint halves of the repetitions agrees far more strongly (0.87--0.89 without noise, 0.60--0.63 at 10\%), so the effect of the field is not an artifact of sampling noise; the gap of about 0.35 is present at every noise level. The first-ranked strategy in the full pool is the same in all five random seeds at every noise level, yet it is not robust to the pool: removing a single other strategy changes it in some seeds, and removing the leader changes it at every noise level. Results are for one hand-picked pool, one payoff matrix and one match length. Field size is confounded with overlap between fields, so we do not draw conclusions from it. Code, raw results and a validation of the strategy implementations are available in the project repository.
+\end{abstract}
+
+\section{Introduction}
+Axelrod's tournaments made the round-robin the standard way to compare IPD strategies, and the ranking that comes out of one is often reported as if it were a property of the strategies. A ranking is computed from a particular set of opponents, a particular noise level, a particular match length, and a finite number of random draws. A reader who wants to know whether a reported ordering would survive a different field, or the same field run again, needs a measurement of that, not an argument.
+
+This paper measures it for one controlled setting. We ask three questions. First, how much does a ranking change when the field of opponents changes? Second, how does that change depend on execution noise? Third, how large is the change relative to sampling noise from a finite number of repetitions? We also ask whether the winner of the full pool depends on any single strategy being present.
+
+Our contribution is the measurement design: a payoff tensor computed once and reused, random fields drawn from a pool, Kendall $\tau_b$ between the rankings of different fields restricted to shared members, a same-field split-half baseline matched to that statistic, and leave-one-out resampling of the pool. The strategy implementations are validated against a reference library, and the validation is part of the released material. The measurement is for one pool and should be read as such; Section~\ref{sec:limits} lists what it does not establish.
+
+\section{Related Work}
+Axelrod's second-round analysis reports that the tournament results are robust, on the basis of analysis of hypothetical alternative tournaments \cite{axelrod1980more}. Later work has questioned how general the conclusions of the tournaments are. Rapoport, Seale and Colman argue that tit-for-tat's first-round success depended on the tournament design and on two non-nice ``kingmaker'' programs, and in a re-analysis of the first tournament over all groupings find that tit-for-tat wins only a minority of simulated tournaments \cite{rapoport2015tft}. Hoffmann reviews sensitivity of Axelrod's results to the composition of the initial population and to noise \cite{hoffmann2000twenty}.
+
+Noise is known to change which strategies do well. In a noisy tournament tit-for-tat performed poorly and generous strategies did well \cite{bendor1991doubt}, and Pavlov was found not to be robust to noise \cite{wu1995noise}.
+
+Two recent studies use large numbers of tournaments with randomized composition. Glynatsi, Knight and Harper run thousands of tournaments with fields of 3 to 195 strategies drawn from 195 library strategies, with noise and ending probability drawn at random per trial, and conclude that no strategy performs well in every setting \cite{glynatsi2020properties}. Knight and co-authors reproduce Axelrod's second tournament over 25{,}000 random seeds, report that 36.7\% of seeds yield a different winner, and extend the field with library strategies under noise \cite{knight2025second}. The Axelrod-Python library underlies this line of work \cite{knight2016axelrod}.
+
+In the text of the two recent studies we did not find a rank-correlation statistic between the rankings of different fields, or a sampling-noise baseline matched to such a statistic; they report win proportions, rank-shift counts, rank distributions and score distributions. This may reflect what we were able to read rather than what the studies contain. We also did not obtain the full text of \cite{axelrod1980more} and so cannot say how its robustness analysis compares with ours.
+
+\section{Method}
+
+\subsection{Strategies and match model}
+The pool has 20 strategies. Twelve are deterministic and were reproduced move for move against Axelrod-Python 4.14.0 on all $2^{10}$ opponent sequences of length ten: Cooperator, Defector, Tit for Tat, Suspicious Tit for Tat, Tit for Two Tats, Two Tits for Tat, Hard Tit for Tat, Win-Stay Lose-Shift, Go by Majority (soft), Hard Go by Majority, Prober and Appeaser (Appendix~\ref{app:pool}). Eight are stochastic and agree with the library in the distribution of their play at 5{,}000 trials per comparison: a uniformly random player, Generous Tit for Tat, Joss, a memory-one player with probabilities $(0.9,0.2,0.8,0.1)$, a reactive player $(0.9,0.2)$, and the zero-determinant policies ZD-Extort-2, ZDGTFT-2 and an equalizer preset. One further deterministic strategy, an alternator driven by the round counter, was excluded because it behaves differently from the library's Alternator under noise.
+
+Payoffs are $T=5$, $R=3$, $P=1$, $S=0$. A match has 100 rounds and the horizon is unknown to the strategies. Self-play is excluded. With execution error rate $\varepsilon$, each player's chosen move is flipped independently with probability $\varepsilon$ every round. We use the convention of Axelrod-Python, in which a strategy that conditions on its own previous move remembers the move actually played. In the default implementation of the simulator such a strategy would instead remember the move it intended, and for Win-Stay Lose-Shift, Appeaser and ZD-Extort-2 the two conventions differed by up to eleven percentage points of cooperation at 5--10\% noise; the executed-move convention agreed with the library for every compared strategy except the excluded alternator. Noise levels are $\varepsilon\in\{0,1,5,10\}\%$.
+
+\subsection{Payoff tensor and field scores}
+For each ordered pair of strategies $(i,j)$ and each of $K=20$ independent repetitions $r$ we record the mean per-round payoff $R_{rij}$ of $i$ against $j$. The mean over repetitions is $\bar R_{ij}$. A \emph{field} $F$ is a set of strategies; the score of $i\in F$ is its mean payoff against the other members,
+\begin{equation}
+s_F(i)=\frac{1}{|F|-1}\sum_{j\in F,\,j\ne i}\bar R_{ij}.
+\end{equation}
+Strategies are ranked by score, with scores within $10^{-9}$ treated as tied. Because a match payoff does not depend on who else is in the pool, one tensor serves every field and every sub-pool.
+
+\subsection{Stability statistics}
+\textbf{Between-field agreement.} We draw 200 distinct fields of size eight uniformly from the pool and 500 pairs of fields. For each pair with at least four shared members we compute Kendall's $\tau_b$ \cite{kendall1945ties} between the two score vectors over the shared members, and report the mean over pairs.
+
+\textbf{Pairwise order consistency.} For each pair of strategies appearing together in at least five fields, with a non-tied order, we compute the share of fields that agree with the majority order. A pair is called field-dependent if that share is below 0.9.
+
+\textbf{Whole-pool bootstrap.} We resample repetitions with replacement 200 times, rank the full 20-strategy pool each time, and compute $\tau_b$ against the ranking from all repetitions. This measures sampling noise for the whole-pool ranking, but it is not like for like with the between-field statistic, which compares rankings of eight-member fields.
+
+\textbf{Same-field split-half baseline.} To obtain a baseline matched to the between-field statistic, we take a random field and rank it twice, once from a random half of the repetitions and once from the disjoint other half, and compute $\tau_b$ between the two. Each ranking uses 10 of the 20 repetitions, so this overstates the sampling noise of the full-data rankings used in the between-field statistic. It is a conservative reference: if between-field agreement is lower than it, the field effect is not explained by sampling.
+
+\textbf{Drop-one.} Each strategy is removed in turn, the sub-pool of 19 is re-ranked, and the first-ranked strategy is recorded.
+
+All results are repeated for five seeds (0--4), where the seed fixes both the simulated matches and the sampling of fields.
+
+\section{Results}
+
+\subsection{Rankings depend on the field, and more so under noise}
+Table~\ref{tab:main} and Figure~\ref{fig:main}a give the main result. Without noise, rankings from two different fields of eight agree with $\tau_b$ between 0.48 and 0.57 over the five seeds. Agreement falls steadily with the error rate, to 0.18--0.26 at 10\%. Ranking the same field twice from disjoint halves of the data agrees much more strongly, 0.87--0.89 without noise, so the disagreement between fields is mostly not sampling noise. The matched baseline also falls with noise (0.60--0.63 at 10\%), so noisy matches make every ranking harder to reproduce; the gap between the two statistics stays between about 0.33 and 0.39 at every noise level. The whole-pool bootstrap, which is not matched, is higher still (0.97 to 0.85).
+
+\begin{table}[h]
+\centering
+\caption{Agreement between rankings (Kendall $\tau_b$), range of the five seed means. Fields have eight strategies.}
+\label{tab:main}
+\begin{tabular}{rccc}
+\toprule
+Error rate & Between different fields & Same field, split halves & Whole-pool bootstrap\\
+\midrule
+0\%  & 0.48--0.57 & 0.87--0.89 & 0.97\\
+1\%  & 0.44--0.51 & 0.79--0.81 & 0.94--0.96\\
+5\%  & 0.30--0.38 & 0.68--0.73 & 0.90--0.93\\
+10\% & 0.18--0.26 & 0.60--0.63 & 0.83--0.88\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig1.pdf}
+\caption{(a) Agreement between rankings as a function of the execution error rate; lines are means over five seeds and bands are the range. (b) Agreement between rankings of different fields as a function of field size. Panel (b) is confounded with overlap and should not be read as an effect of field size alone (Section~\ref{sec:size}).}
+\label{fig:main}
+\end{figure}
+
+The pairwise view agrees. In seed 0, 108 of the 190 pairs of strategies had an order that depended on the field (consistency below 0.9) without noise, rising to 130, 166 and 175 at 1\%, 5\% and 10\% error.
+
+\subsection{Field size}\label{sec:size}
+Between-field agreement was higher for larger fields (Figure~\ref{fig:main}b; at 0\% noise, 5-seed mean $\tau_b$ of 0.52, 0.53, 0.70 and 0.83 for sizes 6, 8, 12 and 16). We do not read this as larger fields being more stable. Two fields of size 16 drawn from 20 strategies necessarily share at least 12 members, and $\tau_b$ is computed on shared members, so overlap raises agreement by construction. A fair test of field size needs a pool much larger than the largest field. Fields of four produced too few pairs with four shared members to compute the statistic.
+
+\subsection{The first-ranked strategy depends on the pool}
+Go by Majority (soft) is first in the full pool in all five seeds at every noise level. Removing the leader changes the first-ranked strategy, as it must, to ZDGTFT-2 in 17 of the 20 seed-and-noise cells, to Generous Tit for Tat in one cell at 1\%, and to Tit for Two Tats and the reactive player in one cell each at 10\%. Removing a strategy other than the leader changed the first-ranked strategy in a few seed-and-noise cells: at 0\% noise, removing Joss (to Generous Tit for Tat) or Prober (to Tit for Two Tats) in one seed each; at 10\%, removing Two Tits for Tat (two seeds) or Hard Tit for Tat (one seed), in each case to ZDGTFT-2; and in no seed at 1\% or 5\%. The lead of the first-ranked strategy is therefore narrow in some seeds, and which strategy is first depends on who else is present. Removing the leader did not remove the field effect: $\tau_b$ between fields was 0.47--0.52 without noise (0.48--0.57 with the leader) and 0.11--0.20 at 10\% noise (0.18--0.26 with it).
+
+\section{Discussion}
+The practical reading is limited but concrete. A tournament ranking of this kind is a measurement with at least two sources of variability, and the opponent field is the larger one in this pool. Reporting a ranking without the field it was computed on, or without a measure of how it changes when the field changes, leaves out information a reader needs. The matched baseline matters for this claim: comparing between-field agreement with the whole-pool bootstrap would have suggested a larger gap than the matched comparison shows, and the correct comparison still leaves a clear gap.
+
+Noise reduces agreement everywhere, including within a field, so some of the decline in between-field agreement is a general loss of reproducibility and not a field effect. The matched baseline separates these only partly, because it uses half the data.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The pool is 20 hand-picked strategies, validated against one reference library. It is not a sample of the strategy space, and results for a library-wide pool of hundreds of strategies may differ.
+\item One payoff matrix, one match length (100 rounds) and one field size for the headline numbers.
+\item The split-half baseline uses half the repetitions and is conservative. The between-field statistic uses shared members only, with at least four.
+\item Field size is confounded with overlap, as discussed above, and no conclusion about field size is drawn.
+\item Five seeds give a range, not a confidence interval. The first-ranked strategy is examined, not per-strategy rank spreads; the latter are in the released data.
+\item Evolutionary dynamics are not studied. Fourteen stochastic and twenty-one deterministic strategies in the simulator have no equivalent in the reference library and are not used here. Five strategies that remember their own move do not support the executed-move convention and are not used.
+\item We did not obtain the full text of Axelrod (1980), so we cannot compare our method with its robustness analysis. The statements about the absence of a rank-correlation statistic in related work are based on the text we could read.
+\end{itemize}
+
+\section{Reproducibility}
+The simulator, the validation against Axelrod-Python, the study runner and the sensitivity runner are in the project repository (\url{https://github.com/leifheaney5/PrisonersDilemmaSim}), with raw results for all seeds in \texttt{research/results/}. The study is run with \texttt{python -m research.rank\_stability} and \texttt{python -m research.sensitivity}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{axelrod1980more} R.~Axelrod. More effective choice in the prisoner's dilemma. \emph{Journal of Conflict Resolution}, 24(3):379--403, 1980. doi:10.1177/002200278002400301.
+\bibitem{bendor1991doubt} J.~Bendor, R.~M. Kramer and S.~Stout. When in doubt\ldots: Cooperation in a noisy prisoner's dilemma. \emph{Journal of Conflict Resolution}, 35(4):691--719, 1991. doi:10.1177/0022002791035004007.
+\bibitem{glynatsi2020properties} N.~E. Glynatsi, V.~Knight and M.~Harper. Properties of winning iterated prisoner's dilemma strategies. arXiv:2001.05911, 2020.
+\bibitem{hoffmann2000twenty} R.~Hoffmann. Twenty years on: The evolution of cooperation revisited. \emph{Journal of Artificial Societies and Social Simulation}, 3(2), 2000.
+\bibitem{kendall1945ties} M.~G. Kendall. The treatment of ties in ranking problems. \emph{Biometrika}, 33(3):239--251, 1945. doi:10.1093/biomet/33.3.239.
+\bibitem{knight2016axelrod} V.~Knight, O.~Campbell, M.~Harper, K.~Langner, J.~Campbell, T.~Campbell, A.~Carney, M.~Chorley, C.~Davidson-Pilon, K.~Glass, N.~Glynatsi, et~al. An open reproducible framework for the study of the iterated prisoner's dilemma. arXiv:1604.00896, 2016.
+\bibitem{knight2025second} V.~Knight, O.~Campbell, M.~Harper, T.~J. Gaffney and N.~E. Glynatsi. Reviving, reproducing, and revisiting Axelrod's second tournament. arXiv:2510.15438, 2025.
+\bibitem{rapoport2015tft} A.~Rapoport, D.~A. Seale and A.~M. Colman. Is tit-for-tat the answer? On the conclusions drawn from Axelrod's tournaments. \emph{PLoS ONE}, 10(7):e0134128, 2015.
+\bibitem{wu1995noise} J.~Wu and R.~Axelrod. How to cope with noise in the iterated prisoner's dilemma. \emph{Journal of Conflict Resolution}, 39(1):183--189, 1995.
+\end{thebibliography}
+
+\appendix
+\section{Strategy pool}\label{app:pool}
+\begin{table}[h]
+\centering
+\caption{Deterministic strategies and their Axelrod-Python 4.14.0 equivalents, checked move for move on all $2^{10}$ opponent sequences of length ten.}
+\begin{tabular}{ll}
+\toprule
+Project name & Axelrod-Python class\\
+\midrule
+MrNiceGuy & Cooperator\\
+BadCop & Defector\\
+TitForTat & TitForTat\\
+SuspiciousTitForTat & SuspiciousTitForTat\\
+TitForTwoTats & TitFor2Tats\\
+TwoTitsForTat & TwoTitsForTat\\
+HardTitForTat & HardTitForTat\\
+WinStayLoseShift & WinStayLoseShift\\
+SoftMajority & GoByMajority\\
+HardMajority & HardGoByMajority\\
+Prober & Prober\\
+Appeaser & Appeaser\\
+\bottomrule
+\end{tabular}
+\end{table}
+The stochastic strategies are ImSoRandom, GenerousTitForTat (forgiveness 0.1), Joss (defection 0.1), MemoryOnePlayer $(0.9,0.2,0.8,0.1)$, ReactivePlayer $(0.9,0.2)$, ZDExtort2, ZDGTFT2 and ZDEqualizer.
+
+\end{document}

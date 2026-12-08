@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections.abc import Sequence
 from dataclasses import replace
 
@@ -28,7 +29,10 @@ from research.rank_stability import (
     VALIDATED_STOCHASTIC_STRATEGIES,
     StabilityConfig,
     analyze,
+    field_scores,
+    kendall_tau_b,
     payoff_tensor,
+    sample_fields,
 )
 
 DEFAULT_POOL = NOISE_VALIDATED_STRATEGIES + VALIDATED_STOCHASTIC_STRATEGIES
@@ -70,6 +74,42 @@ def drop_one(tensor: np.ndarray, config: StabilityConfig) -> list[dict[str, obje
     return rows
 
 
+def matched_split_baseline(tensor: np.ndarray, config: StabilityConfig) -> dict[str, float]:
+    """Sampling noise for a ranking of one field, comparable to the between-field tau.
+
+    The between-field tau compares two rankings of different fields built from all
+    repetitions. The bootstrap baseline in rank_stability ranks the whole pool, so it
+    is not like for like. Here one field is ranked twice, from two disjoint random
+    halves of the repetitions. Each half has half the data, so this overstates the
+    sampling noise of the full-data rankings used elsewhere; it is a conservative
+    reference.
+    """
+
+    reps = tensor.shape[0]
+    if reps < 4:
+        raise ValueError("need at least 4 repetitions to split in halves")
+    rng = np.random.default_rng(config.seed + 1)
+    n = len(config.pool)
+    count = min(config.field_pairs, math.comb(n, config.field_size))
+    fields = sample_fields(n, config.field_size, count, rng)
+    taus = []
+    for members in fields:
+        order = rng.permutation(reps)
+        half = reps // 2
+        a = np.nanmean(tensor[order[:half]], axis=0)
+        b = np.nanmean(tensor[order[half : 2 * half]], axis=0)
+        tau = kendall_tau_b(field_scores(a, members), field_scores(b, members))
+        if not np.isnan(tau):
+            taus.append(tau)
+    arr = np.asarray(taus)
+    return {
+        "n": int(arr.size),
+        "mean": float(arr.mean()),
+        "q05": float(np.quantile(arr, 0.05)),
+        "q95": float(np.quantile(arr, 0.95)),
+    }
+
+
 def run(noise_levels: Sequence[float], config: StabilityConfig, sizes: Sequence[int]) -> dict[str, object]:
     studies = []
     for noise in noise_levels:
@@ -80,6 +120,7 @@ def run(noise_levels: Sequence[float], config: StabilityConfig, sizes: Sequence[
             {
                 "execution_error_rate": noise,
                 "baseline": _summary(tensor, noisy),
+                "matched_split_baseline": matched_split_baseline(tensor, noisy),
                 "field_size_sweep": field_size_sweep(tensor, noisy, sizes),
                 "drop_one": drop_one(tensor, noisy),
             }
@@ -120,6 +161,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"  field_size={row['field_size']:<3} tau_fields={tau_text} "
                 f"bootstrap={row['bootstrap_tau_mean'] if row['bootstrap_tau_mean'] is None else round(row['bootstrap_tau_mean'], 3)} winner={row['winner']}"
             )
+        split = study["matched_split_baseline"]
+        print(f"  same-field split-half tau mean={split['mean']:.3f} 5%={split['q05']:.3f}")
         winners = sorted({row["winner"] for row in study["drop_one"]})
         print(f"  winners across drop-one pools: {winners}")
     if args.out:
