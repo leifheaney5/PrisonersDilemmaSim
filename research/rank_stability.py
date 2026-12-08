@@ -339,7 +339,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--reps", type=int, default=20)
     parser.add_argument("--bootstrap", type=int, default=200)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--pool", default=",".join(NOISE_VALIDATED_STRATEGIES), help="comma-separated strategy names")
+    parser.add_argument("--pool", default=",".join(NOISE_VALIDATED_STRATEGIES), help="comma-separated strategy names, or project20 for the 20-strategy pool of the paper")
     parser.add_argument(
         "--own-move-memory",
         choices=("executed", "intended"),
@@ -348,11 +348,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--out", help="write full JSON results to this path")
     args = parser.parse_args(argv)
+    if args.pool == "project20":
+        pool = NOISE_VALIDATED_STRATEGIES + VALIDATED_STOCHASTIC_STRATEGIES
+    else:
+        pool = tuple(s.strip() for s in args.pool.split(",") if s.strip())
 
     studies = []
     for noise in (float(x) for x in args.noise.split(",")):
         config = StabilityConfig(
-            pool=tuple(s.strip() for s in args.pool.split(",") if s.strip()),
+            pool=pool,
             field_size=args.field_size,
             field_count=args.fields,
             field_pairs=args.field_pairs,

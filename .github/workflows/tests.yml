@@ -41,7 +41,7 @@ jobs:
       - run: python -m research.noise_validation --noise 0.05 --memory executed --trials 3000 --rounds 30
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: test
     timeout-minutes: 20
     steps:
