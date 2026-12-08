@@ -7,6 +7,13 @@ paper behind a study of how stable tournament rankings are (see [Paper](#paper))
 
 ![Overview page](assets/screenshots/overview.png)
 
+## Why this exists
+
+I started this to test a range of strategies for the Prisoner's Dilemma through a
+philosophical lens. The more perspectives on cooperation I looked at, the more it grew, and
+I kept adding strategies and settings and checking edge cases to see the game from as many
+angles as I could. I'm sharing it for anyone who likes philosophy, game theory and algorithms.
+
 ## What it does
 
 - Live round-robin tournaments with leaderboard, score and outcome charts
@@ -20,7 +27,7 @@ paper behind a study of how stable tournament rankings are (see [Paper](#paper))
 More detail, the strategy catalog and the route list are in [docs/features.md](docs/features.md).
 
 ![Live tournament](assets/screenshots/tournament-live.png)
-![Strategy profile](assets/screenshots/strategy-profile.png)
+![Strategy landscape](assets/screenshots/strategy-landscape.png)
 
 ## Run locally
 
