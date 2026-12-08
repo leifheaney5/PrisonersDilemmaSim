@@ -1,0 +1,1549 @@
+{
+  "command": "replicate",
+  "pool_seed": 0,
+  "pool": [
+    "Alternator",
+    "ArrogantQLearner",
+    "BetterAndBetter",
+    "CautiousQLearner",
+    "CollectiveStrategy",
+    "CyclerDDC",
+    "DefectorHunter",
+    "EvolvedFSM16Noise05",
+    "EvolvedHMM5",
+    "FirstByGrofman",
+    "FirstByNydegger",
+    "ForgetfulFoolMeOnce",
+    "Fortress4",
+    "GTFT",
+    "GeneralSoftGrudger",
+    "GoByMajority40",
+    "GrudgerAlternator",
+    "Grumpy",
+    "HardProber",
+    "Inverse",
+    "LimitedRetaliate",
+    "MathConstantHunter",
+    "MetaHunter",
+    "NTitsForMTats",
+    "Negation",
+    "OmegaTFT",
+    "PSOGambler2_2_2",
+    "PSOGambler2_2_2_Noise05",
+    "Predator",
+    "Prober3",
+    "Raider",
+    "Random",
+    "RandomTitForTat",
+    "RevisedDowning",
+    "SecondByBorufsen",
+    "SecondByChampion",
+    "SecondByEatherley",
+    "SecondByHarrington",
+    "SecondByYamachi",
+    "SoftGrudger",
+    "Stalker",
+    "ThueMorse",
+    "ThueMorseInverse",
+    "TrickyLevelPunisher",
+    "WinShiftLoseStay",
+    "WorseAndWorse2",
+    "WorseAndWorse3",
+    "ZDExtort4",
+    "ZDGTFT2",
+    "ZDMischief"
+  ],
+  "runs": [
+    {
+      "noise": 0.0,
+      "seed": 0,
+      "between_fields": {
+        "n": 149,
+        "mean": 0.4970599249163912,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 348,
+      "pairs_evaluated": 574,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9851284768269634,
+        "q05": 0.9755102040816327,
+        "q50": 0.9853061224489796,
+        "q95": 0.9934693877551021
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.9364252162822361,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "SecondByBorufsen",
+        "top3": [
+          "SecondByBorufsen",
+          "OmegaTFT",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.002183673469387415,
+        "other_removals_that_change_leader": [
+          "Fortress4",
+          "Predator",
+          "Prober3",
+          "RandomTitForTat",
+          "ZDExtort4"
+        ],
+        "share_of_other_removals_that_change_leader": 0.10204081632653061,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 499,
+            "mean": 0.7262789045796932,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 499,
+            "mean": 0.9419493869356854,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 499,
+            "mean": 0.6774643683422992,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 499,
+            "mean": 0.9439534431521424,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6482470538472047,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9572110148593287,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6715714285714287,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9545714285714286,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7000937109018135,
+            "q05": 0.42857142857142855,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.965106818154981,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.01,
+      "seed": 0,
+      "between_fields": {
+        "n": 150,
+        "mean": 0.5173333333333333,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 358,
+      "pairs_evaluated": 584,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9590182535747387,
+        "q05": 0.9427755102040816,
+        "q50": 0.9608163265306122,
+        "q95": 0.9739591836734693
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.860146139914484,
+        "q05": 0.6428571428571429,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedFSM16Noise05"
+        ],
+        "margin_over_second": 0.015908163265305753,
+        "other_removals_that_change_leader": [
+          "Negation",
+          "Prober3"
+        ],
+        "share_of_other_removals_that_change_leader": 0.04081632653061224,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7147693361775896,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8613460076502852,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6778990860672791,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8724862433425088,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6413846680887948,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.886522282330385,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6464285714285715,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8896730038251428,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6874285714285715,
+            "q05": 0.42500000000000016,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9122083934086952,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "seed": 0,
+      "between_fields": {
+        "n": 150,
+        "mean": 0.4751111111111112,
+        "q05": -0.6666666666666666,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 357,
+      "pairs_evaluated": 584,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9593852921201146,
+        "q05": 0.9395918367346939,
+        "q50": 0.9608163265306122,
+        "q95": 0.9755102040816327
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8518689513016634,
+        "q05": 0.6428571428571429,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "EvolvedFSM16Noise05",
+        "top3": [
+          "EvolvedFSM16Noise05",
+          "OmegaTFT",
+          "SecondByBorufsen"
+        ],
+        "margin_over_second": 0.0030510204081637404,
+        "other_removals_that_change_leader": [
+          "ArrogantQLearner",
+          "CautiousQLearner",
+          "DefectorHunter",
+          "FirstByGrofman",
+          "FirstByNydegger",
+          "ForgetfulFoolMeOnce",
+          "HardProber",
+          "Inverse",
+          "MathConstantHunter",
+          "Prober3",
+          "Raider",
+          "SecondByChampion",
+          "WorseAndWorse3"
+        ],
+        "share_of_other_removals_that_change_leader": 0.2653061224489796,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7287745790788567,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8523375058107309,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6598053751654657,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8598106180667328,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.620776539208497,
+            "q05": 0.07142857142857142,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.869532768132919,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6226677609238755,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8777798219801236,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6577142857142857,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8970989538030806,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.1,
+      "seed": 0,
+      "between_fields": {
+        "n": 150,
+        "mean": 0.5444444444444444,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 315,
+      "pairs_evaluated": 584,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.952418039366284,
+        "q05": 0.9313469387755101,
+        "q50": 0.9526530612244898,
+        "q95": 0.9689795918367347
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8288761543325707,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "RevisedDowning"
+        ],
+        "margin_over_second": 0.015132653061224577,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7576677609238757,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8404141653667568,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7042680254522729,
+            "q05": 0.2857142857142857,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8509751081356512,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6455714285714286,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8644783789906083,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6405714285714286,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8755714285714287,
+            "q05": 0.710714285714286,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6682444323965713,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8838184824186333,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "seed": 1,
+      "between_fields": {
+        "n": 145,
+        "mean": 0.5006896551724137,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 360,
+      "pairs_evaluated": 597,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9869530408039082,
+        "q05": 0.9787755102040816,
+        "q50": 0.986938775510204,
+        "q95": 0.9951020408163266
+      },
+      "same_field_split_half": {
+        "n": 498,
+        "mean": 0.9361544138040757,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.0015816326530608826,
+        "other_removals_that_change_leader": [
+          "Alternator",
+          "Negation",
+          "Prober3",
+          "Random",
+          "ThueMorseInverse",
+          "WinShiftLoseStay"
+        ],
+        "share_of_other_removals_that_change_leader": 0.12244897959183673,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 498,
+            "mean": 0.7232932812936266,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 499,
+            "mean": 0.9403430959586047,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6769318661168678,
+            "q05": 0.2821428571428573,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9407411615416141,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6647280542884464,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9536703823745092,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6668571428571429,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9545353895835527,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6979121933204467,
+            "q05": 0.42857142857142855,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9620294972779619,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.01,
+      "seed": 1,
+      "between_fields": {
+        "n": 145,
+        "mean": 0.5397701149425287,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 337,
+      "pairs_evaluated": 597,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9676611269708646,
+        "q05": 0.9525714285714285,
+        "q50": 0.9689795918367347,
+        "q95": 0.9804081632653061
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.844907611740173,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedFSM16Noise05"
+        ],
+        "margin_over_second": 0.02297959183673548,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.73,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.863192664704894,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6693309402674773,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8618132395173663,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6515714285714286,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8841428571428572,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6412857142857143,
+            "q05": 0.2821428571428573,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8972444323965713,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6718132395173663,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9147142857142858,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "seed": 1,
+      "between_fields": {
+        "n": 145,
+        "mean": 0.517560029396611,
+        "q05": -0.30666666666666664,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 323,
+      "pairs_evaluated": 597,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9612507524392635,
+        "q05": 0.9427755102040816,
+        "q50": 0.9624489795918367,
+        "q95": 0.9771428571428571
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8421028978957005,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "EvolvedFSM16Noise05",
+          "SecondByBorufsen"
+        ],
+        "margin_over_second": 0.019316326530612216,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7251428571428571,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.851587818596223,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6658132395173663,
+            "q05": 0.2821428571428573,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8614370971014653,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.629187421803627,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8673407647490182,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6168571428571428,
+            "q05": 0.2107142857142859,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8631428571428571,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6299482323083228,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8857280542884466,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.1,
+      "seed": 1,
+      "between_fields": {
+        "n": 145,
+        "mean": 0.5829885057471265,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 290,
+      "pairs_evaluated": 597,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9502727900885413,
+        "q05": 0.926530612244898,
+        "q50": 0.9510204081632653,
+        "q95": 0.9690612244897958
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8313512505515523,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedFSM16Noise05"
+        ],
+        "margin_over_second": 0.010816326530612042,
+        "other_removals_that_change_leader": [
+          "GoByMajority40",
+          "Negation",
+          "SecondByYamachi"
+        ],
+        "share_of_other_removals_that_change_leader": 0.061224489795918366,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7566782467264097,
+            "q05": 0.42500000000000016,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8454888647931424,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7094285714285714,
+            "q05": 0.2857142857142857,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8503407647490182,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6534285714285715,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8571428571428572,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6493794251875278,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8733899109900619,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6389482323083228,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8749534752095899,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "seed": 2,
+      "between_fields": {
+        "n": 149,
+        "mean": 0.48242319389824495,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 384,
+      "pairs_evaluated": 585,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9852427658752354,
+        "q05": 0.9771428571428571,
+        "q50": 0.9853061224489796,
+        "q95": 0.9918367346938776
+      },
+      "same_field_split_half": {
+        "n": 493,
+        "mean": 0.9396622031239177,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.0007040816326533417,
+        "other_removals_that_change_leader": [
+          "Alternator",
+          "BetterAndBetter",
+          "CollectiveStrategy",
+          "CyclerDDC",
+          "Negation",
+          "Prober3",
+          "Random",
+          "ThueMorse",
+          "ThueMorseInverse",
+          "WinShiftLoseStay"
+        ],
+        "share_of_other_removals_that_change_leader": 0.20408163265306123,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 499,
+            "mean": 0.7532449337504336,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.936247570856126,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 499,
+            "mean": 0.6863162832946382,
+            "q05": 0.35416125496397033,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9487077440043715,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6569422278310798,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9545608465608466,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6828571428571429,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9565353895835527,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.701,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9642470538472048,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.01,
+      "seed": 2,
+      "between_fields": {
+        "n": 154,
+        "mean": 0.4658008658008657,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 373,
+      "pairs_evaluated": 595,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9622754597776227,
+        "q05": 0.9476734693877551,
+        "q50": 0.9624489795918367,
+        "q95": 0.9755102040816327
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8615301466822854,
+        "q05": 0.6428571428571429,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "SecondByBorufsen",
+        "top3": [
+          "SecondByBorufsen",
+          "OmegaTFT",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.008836734693877357,
+        "other_removals_that_change_leader": [
+          "Fortress4",
+          "NTitsForMTats",
+          "Predator",
+          "Prober3",
+          "SecondByYamachi"
+        ],
+        "share_of_other_removals_that_change_leader": 0.10204081632653061,
+        "without_leader": "EvolvedHMM5"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7387142857142858,
+            "q05": 0.42500000000000016,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8662136363099622,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6755714285714287,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8858184824186333,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6470989538030806,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8887142857142858,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6503250360452171,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8995353895835526,
+            "q05": 0.7821428571428574,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.681,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9080629148152044,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "seed": 2,
+      "between_fields": {
+        "n": 154,
+        "mean": 0.5329004329004329,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 352,
+      "pairs_evaluated": 595,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9636284605736946,
+        "q05": 0.9460408163265306,
+        "q50": 0.9640816326530612,
+        "q95": 0.9772244897959182
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8517280542884467,
+        "q05": 0.6428571428571429,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "EvolvedFSM16Noise05",
+        "top3": [
+          "EvolvedFSM16Noise05",
+          "OmegaTFT",
+          "SecondByBorufsen"
+        ],
+        "margin_over_second": 0.013724489795918782,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7377142857142858,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8502110148593288,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6685714285714286,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8638735328819374,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6123302789464841,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8710681577164715,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6274285714285714,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8805714285714287,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6345714285714287,
+            "q05": 0.2107142857142859,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8981068181549812,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.1,
+      "seed": 2,
+      "between_fields": {
+        "n": 154,
+        "mean": 0.6186147186147187,
+        "q05": 0.0,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 306,
+      "pairs_evaluated": 595,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9505994573942275,
+        "q05": 0.9297142857142857,
+        "q50": 0.9526530612244898,
+        "q95": 0.9673469387755103
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8441952861555276,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "RevisedDowning",
+          "SecondByBorufsen"
+        ],
+        "margin_over_second": 0.023683673469387934,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7553846680887949,
+            "q05": 0.2857142857142857,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.846359776224446,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7018571428571428,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8486756252757761,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6467142857142857,
+            "q05": 0.2107142857142859,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8599724866850177,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6512857142857142,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8661671115195521,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6424285714285715,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8741428571428571,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

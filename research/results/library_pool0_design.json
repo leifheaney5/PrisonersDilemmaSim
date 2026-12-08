@@ -1,0 +1,1622 @@
+{
+  "command": "design",
+  "pool_seed": 0,
+  "pool": [
+    "Alternator",
+    "ArrogantQLearner",
+    "BetterAndBetter",
+    "CautiousQLearner",
+    "CollectiveStrategy",
+    "CyclerDDC",
+    "DefectorHunter",
+    "EvolvedFSM16Noise05",
+    "EvolvedHMM5",
+    "FirstByGrofman",
+    "FirstByNydegger",
+    "ForgetfulFoolMeOnce",
+    "Fortress4",
+    "GTFT",
+    "GeneralSoftGrudger",
+    "GoByMajority40",
+    "GrudgerAlternator",
+    "Grumpy",
+    "HardProber",
+    "Inverse",
+    "LimitedRetaliate",
+    "MathConstantHunter",
+    "MetaHunter",
+    "NTitsForMTats",
+    "Negation",
+    "OmegaTFT",
+    "PSOGambler2_2_2",
+    "PSOGambler2_2_2_Noise05",
+    "Predator",
+    "Prober3",
+    "Raider",
+    "Random",
+    "RandomTitForTat",
+    "RevisedDowning",
+    "SecondByBorufsen",
+    "SecondByChampion",
+    "SecondByEatherley",
+    "SecondByHarrington",
+    "SecondByYamachi",
+    "SoftGrudger",
+    "Stalker",
+    "ThueMorse",
+    "ThueMorseInverse",
+    "TrickyLevelPunisher",
+    "WinShiftLoseStay",
+    "WorseAndWorse2",
+    "WorseAndWorse3",
+    "ZDExtort4",
+    "ZDMischief"
+  ],
+  "runs": [
+    {
+      "noise": 0.0,
+      "design": "base",
+      "rounds": 100,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 1.0,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.5111974696257421,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 377,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9882206411069953,
+        "q05": 0.9795918367346939,
+        "q50": 0.9880952380952381,
+        "q95": 0.9948979591836735
+      },
+      "same_field_split_half": {
+        "n": 494,
+        "mean": 0.9376999340080723,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "SecondByBorufsen",
+        "top3": [
+          "SecondByBorufsen",
+          "OmegaTFT",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.0017812499999991793,
+        "other_removals_that_change_leader": [
+          "Fortress4",
+          "Predator",
+          "Prober3",
+          "RandomTitForTat",
+          "ZDExtort4"
+        ],
+        "share_of_other_removals_that_change_leader": 0.10416666666666667,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 498,
+            "mean": 0.7281444681288644,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 498,
+            "mean": 0.9365620611084096,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6992468614311089,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9451723063167952,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6483741822862608,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.95,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6621900432542605,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9537142857142857,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6869482323083229,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9592496752978383,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "design": "rounds10",
+      "rounds": 10,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 0.4013605442176871,
+      "between_fields": {
+        "n": 184,
+        "mean": 0.48859901865896205,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 356,
+      "pairs_evaluated": 612,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9699175052116787,
+        "q05": 0.95578231292517,
+        "q50": 0.9693877551020408,
+        "q95": 0.9813559262259343
+      },
+      "same_field_split_half": {
+        "n": 490,
+        "mean": 0.8804381917485926,
+        "q05": 0.6182840223353118,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "TrickyLevelPunisher",
+        "top3": [
+          "TrickyLevelPunisher",
+          "LimitedRetaliate",
+          "Prober3"
+        ],
+        "margin_over_second": 0.0066666666666659324,
+        "other_removals_that_change_leader": [
+          "ForgetfulFoolMeOnce",
+          "GeneralSoftGrudger",
+          "GoByMajority40",
+          "GrudgerAlternator",
+          "Inverse",
+          "LimitedRetaliate",
+          "NTitsForMTats",
+          "Negation",
+          "Random",
+          "RandomTitForTat",
+          "SoftGrudger",
+          "Stalker",
+          "WinShiftLoseStay",
+          "WorseAndWorse3"
+        ],
+        "share_of_other_removals_that_change_leader": 0.2916666666666667,
+        "without_leader": "Prober3"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 497,
+            "mean": 0.7294348820684083,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 497,
+            "mean": 0.8848407384251386,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.671414131942869,
+            "q05": 0.2851778699516432,
+            "q95": 0.9828814807588666
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8883005404923842,
+            "q05": 0.6886150102694677,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.566059018389263,
+            "q05": 0.07142857142857142,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.894993998695001,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.5712195405322225,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9054613753114994,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.567923340443974,
+            "q05": 0.14285714285714285,
+            "q95": 0.8607142857142824
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9151527054577374,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "design": "rounds50",
+      "rounds": 50,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 0.9081632653061225,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.4825068366221586,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 377,
+      "pairs_evaluated": 618,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9843939929199143,
+        "q05": 0.9744897959183674,
+        "q50": 0.9846938775510204,
+        "q95": 0.9931972789115646
+      },
+      "same_field_split_half": {
+        "n": 494,
+        "mean": 0.9227543287880305,
+        "q05": 0.7142857142857143,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.006354166666667549,
+        "other_removals_that_change_leader": [
+          "Alternator",
+          "Negation",
+          "Prober3",
+          "WinShiftLoseStay"
+        ],
+        "share_of_other_removals_that_change_leader": 0.08333333333333333,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 498,
+            "mean": 0.7214814161968147,
+            "q05": 0.2857142857142857,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 498,
+            "mean": 0.9183950929503337,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6832186867951333,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9362893818895328,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.627,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9374606901571669,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.655,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9512496752978384,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6816677609238756,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9536756252757762,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "design": "rounds200",
+      "rounds": 200,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 0.9472789115646258,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.4860556605615895,
+        "q05": -0.6666666666666666,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 388,
+      "pairs_evaluated": 619,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.991045918367347,
+        "q05": 0.9829931972789115,
+        "q50": 0.9914965986394558,
+        "q95": 0.9965986394557823
+      },
+      "same_field_split_half": {
+        "n": 494,
+        "mean": 0.9484389140381079,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.000765625000000103,
+        "other_removals_that_change_leader": [
+          "Alternator",
+          "BetterAndBetter",
+          "Negation",
+          "Prober3",
+          "Random",
+          "ThueMorseInverse",
+          "WinShiftLoseStay",
+          "WorseAndWorse2"
+        ],
+        "share_of_other_removals_that_change_leader": 0.16666666666666666,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 498,
+            "mean": 0.726023780008061,
+            "q05": 0.34642857142857153,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 498,
+            "mean": 0.9504227829532065,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7013012986774435,
+            "q05": 0.2857142857142857,
+            "q95": 0.9321428571428539
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9571979076061612,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.653,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9594993505956766,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6595714285714286,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9629587181108569,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.684665139473242,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9644179894179895,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "design": "game-mild",
+      "rounds": 100,
+      "game": "mild",
+      "full_pool_ranking_tau_vs_base": 0.8401360544217688,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.6420352592870612,
+        "q05": 0.0,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 308,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9875510204081632,
+        "q05": 0.9795918367346939,
+        "q50": 0.9880952380952381,
+        "q95": 0.9948979591836735
+      },
+      "same_field_split_half": {
+        "n": 494,
+        "mean": 0.945084800599441,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "SecondByBorufsen",
+        "top3": [
+          "SecondByBorufsen",
+          "OmegaTFT",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.06062499999999993,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 498,
+            "mean": 0.7834507341096353,
+            "q05": 0.42857142857142855,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 498,
+            "mean": 0.949906443930704,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7671118686401524,
+            "q05": 0.4964285714285716,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9518211038692669,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.733,
+            "q05": 0.42857142857142855,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9619279220242479,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7325196608797514,
+            "q05": 0.42857142857142855,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9635714285714286,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7513820466381612,
+            "q05": 0.42857142857142855,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9678211038692668,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.0,
+      "design": "game-weak-temptation",
+      "rounds": 100,
+      "game": "weak-temptation",
+      "full_pool_ranking_tau_vs_base": 0.9115646258503401,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.6380974522104492,
+        "q05": 0.0,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 320,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9880207451522063,
+        "q05": 0.9795918367346939,
+        "q50": 0.9880952380952381,
+        "q95": 0.9948979591836735
+      },
+      "same_field_split_half": {
+        "n": 494,
+        "mean": 0.9460458886058268,
+        "q05": 0.7857142857142857,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "SecondByBorufsen",
+        "top3": [
+          "SecondByBorufsen",
+          "OmegaTFT",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.025656249999999936,
+        "other_removals_that_change_leader": [
+          "Predator"
+        ],
+        "share_of_other_removals_that_change_leader": 0.020833333333333332,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 498,
+            "mean": 0.7781893445595556,
+            "q05": 0.42857142857142855,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 498,
+            "mean": 0.9528744124650648,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7547507936070591,
+            "q05": 0.42857142857142855,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9532057238540376,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7200969936734403,
+            "q05": 0.35714285714285715,
+            "q95": 0.9321428571428539
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9592857142857144,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7296730038251426,
+            "q05": 0.42857142857142855,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9607850648813908,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7513794251875278,
+            "q05": 0.42857142857142855,
+            "q95": 0.9321428571428539
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9638184824186332,
+            "q05": 0.8571428571428571,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "design": "base",
+      "rounds": 100,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 1.0,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.47843137254901963,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 363,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9575975928556621,
+        "q05": 0.9404761904761905,
+        "q50": 0.9574829931972789,
+        "q95": 0.9744897959183674
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8481428571428571,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "EvolvedFSM16Noise05",
+          "SecondByBorufsen"
+        ],
+        "margin_over_second": 0.00011458333333358439,
+        "other_removals_that_change_leader": [
+          "BetterAndBetter",
+          "CollectiveStrategy",
+          "CyclerDDC",
+          "Fortress4",
+          "GoByMajority40",
+          "Grumpy",
+          "LimitedRetaliate",
+          "NTitsForMTats",
+          "PSOGambler2_2_2",
+          "PSOGambler2_2_2_Noise05",
+          "Predator",
+          "Random",
+          "RevisedDowning",
+          "SecondByHarrington",
+          "SecondByYamachi",
+          "SoftGrudger",
+          "Stalker",
+          "ThueMorse",
+          "ThueMorseInverse",
+          "TrickyLevelPunisher",
+          "WinShiftLoseStay",
+          "WorseAndWorse2"
+        ],
+        "share_of_other_removals_that_change_leader": 0.4583333333333333,
+        "without_leader": "EvolvedFSM16Noise05"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7315275252316519,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8445249037810184,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6704757575399748,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8660294972779621,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6202470538472047,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8653073472117757,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6285714285714286,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8773925324406954,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.634,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.895106818154981,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "design": "rounds10",
+      "rounds": 10,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 0.4166666666666667,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.5708434361363913,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 297,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.936160680458646,
+        "q05": 0.9081632653061225,
+        "q50": 0.9370748299319728,
+        "q95": 0.9604645469297034
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.7683475344063645,
+        "q05": 0.5,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "Prober3",
+        "top3": [
+          "Prober3",
+          "TrickyLevelPunisher",
+          "LimitedRetaliate"
+        ],
+        "margin_over_second": 0.031145833333333872,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "TrickyLevelPunisher"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7772569021620849,
+            "q05": 0.5,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.780017099012466,
+            "q05": 0.5,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.727775901720843,
+            "q05": 0.35357142857142876,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.7801166903032004,
+            "q05": 0.5,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6647451056342341,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.7928794847708759,
+            "q05": 0.5455447255899809,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6558250479618867,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8146441917015131,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6599934582900858,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8384987131080225,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "design": "rounds50",
+      "rounds": 50,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 0.8996598639455783,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.5226381461675579,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 341,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.946057540226105,
+        "q05": 0.923469387755102,
+        "q50": 0.9472789115646258,
+        "q95": 0.9659863945578231
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8072077559210412,
+        "q05": 0.5,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "EvolvedFSM16Noise05",
+          "EvolvedHMM5"
+        ],
+        "margin_over_second": 0.023708333333333442,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "EvolvedHMM5"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7462450937175644,
+            "q05": 0.42857142857142855,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8235078762685702,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.693938407826782,
+            "q05": 0.21428571428571427,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8441985689271543,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6298053751654656,
+            "q05": 0.2107142857142859,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8408688191249338,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6356939754302109,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8504888647931425,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6599613395614905,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8775353895835525,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "design": "rounds200",
+      "rounds": 200,
+      "game": "standard",
+      "full_pool_ranking_tau_vs_base": 0.8673469387755102,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.4723707664884136,
+        "q05": -0.3333333333333333,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 384,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9602825088238458,
+        "q05": 0.9421768707482994,
+        "q50": 0.9608843537414966,
+        "q95": 0.9744897959183674
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8754528258052662,
+        "q05": 0.7142857142857143,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "EvolvedFSM16Noise05",
+          "SecondByBorufsen"
+        ],
+        "margin_over_second": 0.009578124999999549,
+        "other_removals_that_change_leader": [
+          "GoByMajority40",
+          "PSOGambler2_2_2_Noise05",
+          "RevisedDowning",
+          "SecondByYamachi"
+        ],
+        "share_of_other_removals_that_change_leader": 0.08333333333333333,
+        "without_leader": "EvolvedFSM16Noise05"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7228158609679997,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8724285714285714,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6584836218918754,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8769200576723474,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6132857142857142,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8800884680005465,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6166520322200745,
+            "q05": 0.2107142857142859,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8930707791671051,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6145714285714287,
+            "q05": 0.14285714285714285,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9109613395614904,
+            "q05": 0.7857142857142857,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "design": "game-mild",
+      "rounds": 100,
+      "game": "mild",
+      "full_pool_ranking_tau_vs_base": 0.5170068027210885,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.5786096256684491,
+        "q05": 0.0,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 367,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9632457360643797,
+        "q05": 0.9467685718365884,
+        "q50": 0.9642857142857143,
+        "q95": 0.9795918367346939
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8327693361775896,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "SecondByBorufsen",
+        "top3": [
+          "SecondByBorufsen",
+          "OmegaTFT",
+          "EvolvedFSM16Noise05"
+        ],
+        "margin_over_second": 0.052239583333332895,
+        "other_removals_that_change_leader": [],
+        "share_of_other_removals_that_change_leader": 0.0,
+        "without_leader": "OmegaTFT"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7255714285714285,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8420000000000001,
+            "q05": 0.5714285714285714,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6741428571428572,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8482496752978383,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6488571428571429,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.874055050463304,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6714285714285715,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8800937109018135,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.687665139473242,
+            "q05": 0.35714285714285715,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.9013794251875279,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "noise": 0.05,
+      "design": "game-weak-temptation",
+      "rounds": 100,
+      "game": "weak-temptation",
+      "full_pool_ranking_tau_vs_base": 0.6887755102040817,
+      "between_fields": {
+        "n": 187,
+        "mean": 0.5607843137254902,
+        "q05": -0.2933333333333332,
+        "q50": 0.6666666666666666,
+        "q95": 1.0
+      },
+      "pairs_order_depends_on_field": 369,
+      "pairs_evaluated": 620,
+      "whole_pool_bootstrap": {
+        "n": 200,
+        "mean": 0.9619553825575587,
+        "q05": 0.9438775510204082,
+        "q50": 0.9625850340136054,
+        "q95": 0.9795918367346939
+      },
+      "same_field_split_half": {
+        "n": 500,
+        "mean": 0.8405236049723713,
+        "q05": 0.5714285714285714,
+        "q95": 1.0
+      },
+      "leader": {
+        "leader": "OmegaTFT",
+        "top3": [
+          "OmegaTFT",
+          "SecondByBorufsen",
+          "EvolvedFSM16Noise05"
+        ],
+        "margin_over_second": 0.00013541666666672114,
+        "other_removals_that_change_leader": [
+          "Alternator",
+          "BetterAndBetter",
+          "CollectiveStrategy",
+          "CyclerDDC",
+          "EvolvedFSM16Noise05",
+          "FirstByNydegger",
+          "GrudgerAlternator",
+          "Grumpy",
+          "LimitedRetaliate",
+          "MathConstantHunter",
+          "MetaHunter",
+          "NTitsForMTats",
+          "Negation",
+          "PSOGambler2_2_2_Noise05",
+          "Random",
+          "SecondByEatherley",
+          "Stalker",
+          "ThueMorse",
+          "ThueMorseInverse",
+          "TrickyLevelPunisher",
+          "WinShiftLoseStay",
+          "WorseAndWorse2",
+          "ZDMischief"
+        ],
+        "share_of_other_removals_that_change_leader": 0.4791666666666667,
+        "without_leader": "SecondByBorufsen"
+      },
+      "core_extras": [
+        {
+          "extras": 2,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.7334285714285713,
+            "q05": 0.35714285714285715,
+            "q95": 1.0
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8561048580253409,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 4,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6765117965278509,
+            "q05": 0.2821428571428573,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8574528258052664,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 8,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6503329003971176,
+            "q05": 0.21428571428571427,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8660000000000001,
+            "q05": 0.6428571428571429,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 12,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6604652717374407,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8848571428571429,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        },
+        {
+          "extras": 20,
+          "core_size": 8,
+          "between_fields": {
+            "n": 500,
+            "mean": 0.6625222823303849,
+            "q05": 0.2857142857142857,
+            "q95": 0.9285714285714286
+          },
+          "split_half_same_field": {
+            "n": 500,
+            "mean": 0.8945275252316519,
+            "q05": 0.7142857142857143,
+            "q95": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}
