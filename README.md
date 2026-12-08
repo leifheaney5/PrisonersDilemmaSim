@@ -15,90 +15,47 @@
 - **Export results and charts** as CSV / PNG / PDF
 - **Learn the game** through an interactive payoff example and short lessons on repetition, mistakes, and result interpretation
 
-Live tournament charts normalize points and moves by rounds played so partial
-round-robin progress does not favor strategies that happened to play first. The
-dashboard also plots payoff efficiency against cooperation, while human matches
-pair cumulative scores with a round-by-round cooperation/defection ribbon.
-The live leaderboard is paired with a deterministic written ranking that follows
-the selected points, win-rate, or cooperation metric and updates as play advances.
-The profile page includes a selectable pairwise matchup matrix for payoff,
-cooperation, win rate, score margin, combined payoff, inequality, mutual outcomes,
-and exploitation. Selecting a matrix cell opens a round-by-round matchup replay
-with action and cumulative-score charts. The replay also opens a Match Arena: a
-round selector reveals large action tokens, intended-versus-executed decisions,
-round payoffs, cumulative scores, and an accessible factual description. The custom builder previews unsaved rules
-against scripted opponents, and complete experiment settings can be exported and
-restored as a versioned JSON file.
+### Tournament and match views
 
-The Profiles page also opens with an interactive strategy landscape. Each point is
-a strategy: horizontal position shows its change in cooperation after cooperative
-versus defective opponents, vertical position shows action stability, color shows
-overall cooperation, and point size shows payoff efficiency. Selecting a point
-opens that strategy's full profile.
+- Live charts normalize points and moves by rounds played, so strategies that happened
+  to play first are not favored while a round-robin is still in progress.
+- The leaderboard comes with a written ranking that follows the selected metric
+  (points, win rate, or cooperation).
+- The Profiles page has a strategy landscape: each point is a strategy, positioned by how
+  its cooperation changes after cooperative versus defective opponents and by how stable
+  its actions are. Selecting a point opens its profile.
+- A selectable pairwise matrix (payoff, cooperation, win rate, score margin, combined
+  payoff, inequality, mutual outcomes, exploitation) opens a round-by-round replay.
+  The Match Arena replay shows intended and executed moves, round payoffs and cumulative
+  scores for any round.
+- The custom builder previews unsaved rules against scripted opponents, with a decision
+  trace for the base response, safety override, reputation threshold, endgame rule and noise.
+- Experiment settings export to and restore from a versioned JSON file.
+- The Experiment page is split into Choose, Configure, Run and Review.
 
-The strategy-builder preview also exposes a round-by-round decision trace for its
-base response, safety override, reputation threshold, endgame rule, and noise.
-This makes composed strategies inspectable before they are saved or entered into
-a tournament.
+### Errors, self-play and the Classic format
 
-The Experiment page is organized into four steps: **Choose, Configure, Run, and
-Review**. Optional tournament settings are separate from the basic setup. Run
-controls remain visible while results update and adapt to narrow screens.
+Tournaments and human matches can add reproducible execution errors. The simulator
+records both the intended and the executed move. Live tournaments can also include
+self-play. The defaults are labeled the **Classic IPD format**; turning on self-play or a
+non-zero error probability shows an **Experimental variant** notice. Both variants keep the
+same two actions and payoff matrix, and both are saved in exported settings.
 
-Tournament and human-match controls can add reproducible execution errors. The
-simulator records both the move a player intended and the move that was actually
-executed, so accidental defections and recovery behavior remain inspectable.
-Live tournaments can also include self-play, adding each strategy's diagonal
-matchup to the usual round robin. Both settings are preserved in exported
-experiment configurations.
+### Strategy Lab (experimental extensions)
 
-The Strategy Lab also includes an **Evolution** tab. This is labeled as an
-experimental extension because strategy shares change between generations rather
-than remaining fixed in a round-robin field. Users can choose deterministic
-replicator dynamics or a seeded finite-population Moran birth-death process. Both
-models support selection and mutation. Individual matches retain the classic two
-actions and payoff matrix. Moran runs also record integer population counts and are
-limited by a maximum number of birth-death events.
-
-Evolution populations can use equal shares, seeded random shares, an invasion
-preset, or editable starting shares. Evolution settings export separately from
-tournament settings and identify the experiment type, game, and game version.
-Only selected strategies are simulated when building the evolution matchup table.
-Completed evolution runs are stored as versioned, JSON-safe state. A generation
-inspector shows population share, change, fitness, payoff, and cooperation without
-rerunning matches. A deterministic event log records changes in population leaders,
-majority shares, low shares, and cooperation thresholds.
-Completed evolution results can also be downloaded and opened later in read-only
-inspection mode. Imported results are validated and never trigger a simulation.
-Completed runs also receive factual highlights covering population leadership,
-the largest share changes, final payoff, cooperation, and diversity.
-
-The Strategy Lab includes a **Robustness** tab for reproducible seed sweeps with
-workload limits, seed-level payoff, cooperation and rank records, plus descriptive
-summaries such as quartiles, rank ranges, win rates, and top-three rates. Box plots
-show payoff spread and a heatmap shows rank for every seed. Results can be downloaded
-as versioned JSON and reopened later without rerunning tournaments. A seed inspector
-shows the payoff, cooperation rate, rank, and participation count for every strategy
-in one underlying seed. This analysis is an experimental extension because it
-compares multiple independent seeded tournaments rather than changing the classic
-game. Result highlights identify the highest mean payoff, lowest payoff variation,
-best average rank, and widest observed rank range without making causal claims. An
-interactive ranking explorer can reorder strategies by payoff, variation, average
-rank, first-place rate, or cooperation. Selecting a bar adds a deterministic
-statement about that strategy's exact position and supporting metrics. Equal values
-share a competition rank, and behavioral metrics such as cooperation are described
-without claiming that higher behavior is inherently better.
-
-The Evolution generation inspector also includes an interactive population ranking.
-Moving the generation slider redraws the ranking and produces a deterministic,
-ordered statement from the population shares already stored in the result artifact;
-it never reruns the evolution model.
-
-The UI labels the default settings as the **Classic IPD format**. Enabling
-self-play or a non-zero execution-error probability displays an **Experimental
-variant** notice so extensions to the app's original unique-pairing,
-error-free format are never mistaken for the baseline game. These variants keep
-the same two legal actions and payoff matrix.
+- **Evolution:** strategy shares change between generations. Choose deterministic
+  replicator dynamics or a seeded finite-population Moran process, each with selection and
+  mutation. Moran runs record integer counts and stop at a maximum number of birth-death
+  events. Populations start from equal shares, seeded random shares, an invasion preset or
+  editable shares. Only selected strategies are simulated.
+- Completed runs are stored as versioned, JSON-safe state with a generation inspector
+  (share, change, fitness, payoff, cooperation), an event log and factual highlights. They
+  can be downloaded and reopened in read-only mode; imports are validated and never
+  trigger a simulation.
+- **Robustness:** seed sweeps with workload limits and per-seed payoff, cooperation and
+  rank records. Summaries cover quartiles, rank ranges, win rates and top-three rates,
+  shown as box plots and a rank heatmap, with a seed inspector and an interactive ranking
+  explorer. Equal values share a competition rank. Results are descriptive and make no causal claims.
 
 ## Pages / routes
 
@@ -178,16 +135,17 @@ The similarly named retaliation strategies intentionally differ:
 
 ### Research tooling
 
-`research/rank_stability.py` measures how much tournament rankings change with the
-field of opponents and with sampling noise. It needs no web server:
+`research/` holds the code behind the paper in `paper/`. `research/rank_stability.py`
+measures how much tournament rankings change with the field of opponents and with
+execution noise. It needs no web server:
 
 ```
-python -m research.rank_stability --noise 0,0.01,0.05,0.1 --out results.json
+python -m research.rank_stability --pool project20 --noise 0,0.01,0.05,0.1 --seed 0 --out results.json
 ```
 
-It plays each pair of strategies once with many repetitions, then scores any number
-of sampled fields from that pairwise table. By default it uses only the strategies
-verified against Axelrod-Python (see [docs/strategy-validation.md](docs/strategy-validation.md)).
+It plays each pair of strategies once with many repetitions, then scores any number of
+sampled fields from that pairwise table. By default it uses only the strategies verified
+against Axelrod-Python (see [docs/strategy-validation.md](docs/strategy-validation.md)).
 Runs are fully determined by `--seed`, and the JSON output records the configuration.
 Under noise, a strategy that remembers its own previous move can remember the move it
 intended or the move actually played. `--own-move-memory executed` (the default here)
@@ -229,6 +187,20 @@ starts. The visual builder includes recipe starters and composes rules in an exp
 order: base response, retaliation, reputation threshold, endgame, then noise. Live
 tournaments accept 2–10 strategies, with bounded round, repetition,
 recent-event, and timeline settings to protect server and browser state.
+
+## Paper
+
+The repository includes a paper, *How Stable Are Iterated Prisoner's Dilemma Tournament
+Rankings?*, which measures how far tournament rankings depend on the opponent field,
+execution noise, match length and the payoff matrix.
+
+- Source: [`paper/paper.tex`](paper/paper.tex). Build with `latexmk -pdf paper.tex` inside `paper/`.
+- Stored results: `research/results/`. Study write-up: [docs/rank-stability-study.md](docs/rank-stability-study.md).
+- Every table cell can be checked against the stored results:
+  `python paper/audit_numbers.py` from the repository root.
+- Figures: `PYTHONPATH=. python paper/make_figures.py`.
+- Exact commands that reproduce the results are listed in the paper's Reproducibility section.
+  The release tagged `v1.0-paper` matches the paper as written.
 
 ## Run locally
 
@@ -311,3 +283,8 @@ Playwright starts a one-worker Gunicorn process automatically unless
   presentation lives in `pages/experiment_views.py`. The Dash UI and callback
   registration remain in `pages/app.py` while the larger layout/callback refactor
   continues incrementally.
+
+## License and citation
+
+Released under the [MIT License](LICENSE). To cite the software or the paper, use the
+metadata in [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button reads it).
