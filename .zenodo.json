@@ -1,0 +1,22 @@
+{
+  "title": "PrisonersDilemmaSim: an iterated Prisoner's Dilemma simulator and a study of tournament rank stability",
+  "upload_type": "software",
+  "description": "<p>A web application for running iterated Prisoner's Dilemma tournaments with 60 strategies, execution noise, self-play, evolutionary dynamics and a robustness sweep. The repository also contains the code, raw results and paper for a study of how stable tournament rankings are under changes to the opponent field, execution noise, match length and payoff matrix. Strategy implementations are validated against Axelrod-Python 4.14.0.</p>",
+  "creators": [
+    {
+      "name": "Heaney, Leif",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "prisoner's dilemma",
+    "iterated prisoner's dilemma",
+    "game theory",
+    "tournament rankings",
+    "Axelrod",
+    "simulation",
+    "cooperation"
+  ]
+}
